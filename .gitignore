@@ -1,0 +1,7 @@
+game/.godot/
+game/*.translation
+builds/
+vault/.obsidian/workspace.json
+vault/.obsidian/workspace-mobile.json
+.DS_Store
+Thumbs.db

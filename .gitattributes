@@ -1,0 +1,6 @@
+*           text=auto eol=lf
+.gd         text=auto eol=lf
+.tscn       text=auto eol=lf
+.tres       text=auto eol=lf
+.gdshader   text=auto eol=lf
+.md         text=auto eol=lf
