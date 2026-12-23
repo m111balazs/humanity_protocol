@@ -4,13 +4,14 @@ Ezt a fájlt folyamatosan frissíteni kell, hogy az itch.io-s leírásban a kül
 
 ## Használati szabályok
 - Csak jogtiszta assetek és források használhatók.
-- Minden AI-generált vagy külső elemnél rögzíteni kell a típust, az eszközt/forrást, a licencet és a felhasználás módját.
+- Minden AI-generált vagy külső elemnél rögzíteni kell a típust, az eszközt/forrást (pl. `Codex`, `Claude Code`, `Sculta`), a licencet és a felhasználás módját.
 
 ## Nyilvántartás
 
 | Típus | Fájl / Mappa | Eszköz / Forrás | Licenc / Megjegyzés | Felhasználás (kód/shader/asset) |
 | :--- | :--- | :--- | :--- | :--- |
 | Kód | `game/autoloads/` | Claude Code (AI-támogatott) | Saját projekt | Váz-autoloadok / állapotgép |
+| Kód / Doksik | `AGENTS.md`, `game/scripts/` | Codex (AI-támogatott) | Saját projekt | Ágens-szabályok, implementáció / javítás |
 | 3D modell | `assets_raw/models/` | Sculta | Ellenőrizendő | Relé, kapszula, kristály, hologram |
 | Hang / Zene | `game/audio/` | [Kitöltendő] | [CC / AI / Saját] | Ambient, zajréteg, SFX |
-| Shader | `game/shaders/` | [Claude Code / Saját] | Saját projekt | Hologram, glitch, makró rács |
+| Shader | `game/shaders/` | [Codex / Claude Code / Saját] | Saját projekt | Hologram, glitch, makró rács |
