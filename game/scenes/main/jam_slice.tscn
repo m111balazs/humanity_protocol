@@ -1,7 +1,13 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/modes/macro_map/macro_map.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/jam_slice.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/menu/pause_menu.gd" id="3"]
 
 [node name="JamSlice" type="Node3D"]
+script = ExtResource("2")
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+script = ExtResource("3")
 
 [node name="MacroMap" parent="." instance=ExtResource("1")]

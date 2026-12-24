@@ -1,0 +1,36 @@
+keys,en,de,hu
+MENU_CONTINUE,Continue,Fortsetzen,Folytatás
+MENU_NEW_GAME,New game,Neues Spiel,Új játék
+MENU_LOAD,Load game,Spiel laden,Mentés betöltése
+MENU_SETTINGS,Settings,Einstellungen,Beállítások
+MENU_QUIT,Quit,Beenden,Kilépés
+MENU_BACK,Back,Zurück,Vissza
+MENU_LOADING,Restoring signal,Signal wird wiederhergestellt,Jel helyreállítása
+MENU_ACT_1,Act I,Akt I,I. felvonás
+MENU_ACT_2,Act II,Akt II,II. felvonás
+SETTINGS_LANGUAGE,Language,Sprache,Nyelv
+SETTINGS_FULLSCREEN,Fullscreen,Vollbild,Teljes képernyő
+SETTINGS_VSYNC,Vertical sync,Vertikale Synchronisation,Függőleges szinkron
+SETTINGS_MASTER_VOLUME,Master volume,Gesamtlautstärke,Fő hangerő
+SETTINGS_MUSIC_VOLUME,Music and ambience,Musik und Umgebung,Zene és környezet
+SETTINGS_SFX_VOLUME,Effects,Effekte,Hangeffektek
+SAVE_LOAD_TITLE,Load game,Spiel laden,Mentés betöltése
+SAVE_SAVE_TITLE,Save game,Spiel speichern,Játék mentése
+SAVE_AUTO,Autosave,Automatisch gespeichert,Automatikus mentés
+SAVE_AUTO_OLD,Previous autosave,Vorheriger Autosave,Előző automatikus mentés
+SAVE_SLOT,Slot %d,Platz %d,%d. mentési hely
+SAVE_EMPTY,Empty,Leer,Üres
+SAVE_BROKEN,This save cannot be read,Spielstand nicht lesbar,A mentés nem olvasható
+SAVE_NONE,No saved games yet,Noch keine Spielstände,Még nincs mentés
+SAVE_PLAYED,%s · %s played,%s · %s gespielt,%s · %s játékidő
+SAVE_OVERWRITE,Click again to overwrite,Zum Überschreiben erneut klicken,Kattints újra a felülíráshoz
+SAVE_DONE,Game saved,Spiel gespeichert,Játék elmentve
+SAVE_FAILED,The game could not be saved,Speichern fehlgeschlagen,Nem sikerült menteni
+PAUSE_TITLE,Paused,Pause,Szünet
+PAUSE_RESUME,Resume,Weiterspielen,Folytatás
+PAUSE_SAVE,Save game,Spiel speichern,Játék mentése
+PAUSE_TO_MENU,Save and quit to menu,Speichern und zum Hauptmenü,Mentés és kilépés a főmenübe
+CINE_LINK,Connection established.,Verbindung hergestellt.,Kapcsolat létrejött.
+CINE_NODE,Node: 442-B.,Knoten: 442-B.,Csomópont: 442-B.
+CINE_IDENTITY,Identity: incomplete.,Identität: unvollständig.,Identitás: hiányos.
+CINE_SKIP,Space: skip,Leertaste: Überspringen,Szóköz: átugrás
