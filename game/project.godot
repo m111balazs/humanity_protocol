@@ -17,9 +17,9 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-CameraModeManager="*uid://i8orfwfrfd27"
-GameState="*uid://cr2qgej3uk3pa"
-SNRManager="*uid://j480gvsxaidx"
+CameraModeManager="*res://autoloads/camera_mode_manager.gd"
+GameState="*res://autoloads/game_state.gd"
+SNRManager="*res://autoloads/snr_manager.gd"
 
 [display]
 
