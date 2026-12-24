@@ -18,3 +18,4 @@ Ezt a fájlt folyamatosan frissíteni kell, hogy az itch.io-s leírásban a kül
 | Shader | `game/shaders/` | [Codex / Claude Code / Saját] | Saját projekt | Hologram, glitch, makró rács |
 | Projektfájl / Jelenet | `game/project.godot`, `game/export_presets.cfg`, `game/scenes/main/` | Claude Code (AI-generált) | Saját projekt | Godot-projekt, Windows-exportbeállítás, belépő jelenet |
 | Hangbusz | `game/audio/buses/default_bus_layout.tres` | Claude Code (AI-generált) | Saját projekt | Üres hangbusz-kiosztás |
+| Lore / Szöveg | `vault/01_Lore/` | Claude Code (AI-generált), a készítő AI-jal generált vázlata alapján | Saját projekt | Történet, karakterek, régiók, naplószövegek |
