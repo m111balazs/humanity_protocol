@@ -10,9 +10,9 @@ Ezt a fájlt folyamatosan frissíteni kell, hogy az itch.io-s leírásban a kül
 
 | Típus | Fájl / Mappa | Eszköz / Forrás | Licenc / Megjegyzés | Felhasználás (kód/shader/asset) |
 | :--- | :--- | :--- | :--- | :--- |
-| Kód | `game/autoloads/` | Claude Code | Saját projekt, AI-generált | Autoloadok: SNR-állapot, nézetváltás, slice-állapot |
-| Projektfájl / Jelenet | `game/project.godot`, `game/export_presets.cfg`, `game/scenes/main/` | Claude Code | Saját projekt, AI-generált | Godot-projekt, Windows-exportbeállítás, belépő jelenet |
+| Kód | `game/autoloads/` | Claude Code (AI-támogatott) | Saját projekt | Váz-autoloadok / állapotgép |
 | Kód / Doksik | `AGENTS.md`, `game/scripts/` | Codex (AI-támogatott) | Saját projekt | Ágens-szabályok, implementáció / javítás |
 | 3D modell | `assets_raw/models/` | Sculta | Ellenőrizendő | Relé, kapszula, kristály, hologram |
 | Hang / Zene | `game/audio/` | [Kitöltendő] | [CC / AI / Saját] | Ambient, zajréteg, SFX |
 | Shader | `game/shaders/` | [Codex / Claude Code / Saját] | Saját projekt | Hologram, glitch, makró rács |
+| Projektfájl / Jelenet | `game/project.godot`, `game/export_presets.cfg`, `game/scenes/main/` | Claude Code (AI-generált) | Saját projekt | Godot-projekt, Windows-exportbeállítás, belépő jelenet |
