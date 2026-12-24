@@ -1,6 +1,6 @@
 ---
 tags: [lore, karakterek, regiok]
-status: javaslat
+status: elfogadott
 ---
 
 # A tizenkét tesztalany és régióik

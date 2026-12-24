@@ -12,6 +12,7 @@ Ezt a fájlt folyamatosan frissíteni kell, hogy az itch.io-s leírásban a kül
 | :--- | :--- | :--- | :--- | :--- |
 | Kód | `game/autoloads/` | Claude Code (AI-támogatott) | Saját projekt | Váz-autoloadok / állapotgép |
 | Doksik | `CLAUDE.md`, `AGENTS.md` | Codex + Claude Code (AI-támogatott) | Saját projekt | Ágens-szabályok |
+| Doksik | `docs/GAME_SPEC.md`, `docs/ARCHITECTURE.md`, `README.md` | Claude Code (AI-támogatott) | Saját projekt | Specifikáció és leírás igazítása a történethez |
 | Kód | `game/scripts/` | Codex (AI-támogatott) | Saját projekt | Implementáció / javítás |
 | 3D modell | `assets_raw/models/` | Sculta | Ellenőrizendő | Relé, kapszula, kristály, hologram |
 | Hang / Zene | `game/audio/` | [Kitöltendő] | [CC / AI / Saját] | Ambient, zajréteg, SFX |

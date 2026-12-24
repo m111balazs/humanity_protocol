@@ -2,7 +2,7 @@
 tags: [lore, act]
 act: 2
 jam_scope: true
-status: javaslat
+status: elfogadott
 ---
 
 # II. felvonás: A visszhangok hálózata
@@ -35,7 +35,7 @@ A mondat ugyanaz, csak a jel tisztul:
 | 0.6–0.85 | „Itt Négyes. Az ajtó zárva. Tizenkettő még…” |
 | 0.85–1.0 | **„Itt Négyes. Az ajtó zárva. Tizenkettő még odabent van.”** |
 
-## Zárójelenet (javasolt jam-befejezés)
+## Zárójelenet (jam-befejezés)
 A hős eléri a roncsállomás peremét. A ködben, a túloldalon áll valaki, háttal, kezében adó. A játékosnak döntenie kell: üzemben hagyja a gépeit, vagy **mindent leállít**, hogy tisztán hallja.
 
 - **Ha leállítja:** csend. A mondat végig érthető. A hős felemeli a kezét, hogy integessen, és a keze egy pillanatra fényszálakra bomlik. A túloldali alak megfordul. *Vágás.*

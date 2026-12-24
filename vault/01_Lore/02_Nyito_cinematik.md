@@ -1,7 +1,7 @@
 ---
 tags: [lore, cinematik]
 act: 1
-status: javaslat
+status: elfogadott
 ---
 
 # Nyitó cinematik: A hamis ébredés

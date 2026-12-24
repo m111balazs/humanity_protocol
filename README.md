@@ -1,9 +1,11 @@
-# Human Protocol
+# Humanity Protocol
 
 Kísérleti sci-fi narratív–menedzsment játék prototípusa a **Telekom GameKraft** game jamre (*Téma: Jel a zajban*).
 
 ## Koncepció (röviden)
-A 2187-es földfelszíni katasztrófa és a kényszerített evakuálás után a 12 kibernetikai tesztalany átvitele a **Kepler-442b** bolygóra meghibásodik. A jam-verzió egy **1–2 felvonásos** vertikális szeletre fókuszál, amelyben a játékos a növekvő rendszerzajban (SNR) próbálja összerakni a múlt töredékeit, a társak jelét és a saját létezésének határait.
+A 2187-es földfelszíni katasztrófa és a kényszerített evakuálás után a 12 kibernetikai tesztalany átvitele a **Kepler-442b** bolygóra meghibásodik. A játékos az egyikük, Tizenkettő, aki lezuhant túlélőnek hiszi magát, és a növekvő rendszerzajban próbálja összerakni a múlt töredékeit, a társak jelét és a saját létezésének határait.
+
+A történet négy felvonásos. A jam-verzió az **I–II. felvonás**, a III–IV. nyújtott cél. A teljes lore a `vault/01_Lore/` mappában van (végig spoileres).
 
 ## Játékmenet és nézetek (Jam Scope)
 - **TPS (Third-Person):** mozgás, nyersanyag-gyűjtés, korai automatizálás-interakció és **dialógusok** (külön FPS-mód nélkül).

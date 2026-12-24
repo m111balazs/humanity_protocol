@@ -2,7 +2,7 @@
 tags: [lore, befejezes]
 act: 4
 jam_scope: false
-status: javaslat
+status: elfogadott
 ---
 
 # Befejezések

@@ -2,7 +2,7 @@
 tags: [lore, act]
 act: 1
 jam_scope: true
-status: javaslat
+status: elfogadott
 ---
 
 # I. felvonás: A leszállás és az első jel
