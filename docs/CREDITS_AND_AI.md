@@ -17,3 +17,4 @@ Ezt a fájlt folyamatosan frissíteni kell, hogy az itch.io-s leírásban a kül
 | Hang / Zene | `game/audio/` | [Kitöltendő] | [CC / AI / Saját] | Ambient, zajréteg, SFX |
 | Shader | `game/shaders/` | [Codex / Claude Code / Saját] | Saját projekt | Hologram, glitch, makró rács |
 | Projektfájl / Jelenet | `game/project.godot`, `game/export_presets.cfg`, `game/scenes/main/` | Claude Code (AI-generált) | Saját projekt | Godot-projekt, Windows-exportbeállítás, belépő jelenet |
+| Hangbusz | `game/audio/buses/default_bus_layout.tres` | Claude Code (AI-generált) | Saját projekt | Üres hangbusz-kiosztás |
