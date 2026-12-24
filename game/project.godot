@@ -10,6 +10,7 @@ config_version=5
 
 [application]
 
+<<<<<<< HEAD
 config/name="New Game Project"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
@@ -41,3 +42,14 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
+=======
+config/name="Humanity Protocol"
+run/main_scene="res://scenes/main/jam_slice.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+
+[autoload]
+
+SNRManager="*res://autoloads/snr_manager.gd"
+CameraModeManager="*res://autoloads/camera_mode_manager.gd"
+GameState="*res://autoloads/game_state.gd"
+>>>>>>> 5d52f156529316e7560ec65ed8349a48fb026ef6

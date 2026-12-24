@@ -19,7 +19,8 @@ A 2187-es földfelszíni katasztrófa és a kényszerített evakuálás után a 
 - `docs/` — specifikáció, architektúra, kredit/AI-napló, leadási checklist
 - `vault/` — Obsidian lore-, dizájn- és devlog-jegyzetek
 - `assets_raw/` — nyers Sculta/AI/külső forrásanyagok
-- `tools/` — fejlesztői segédeszközök és Claude Code szabályok (`tools/claude/CLAUDE.md`)
+- `tools/` — fejlesztői segédeszközök
+- `CLAUDE.md`, `AGENTS.md` — AI-ágensek szabályai (Claude Code, illetve Codex); a gyökérben kell maradniuk, hogy betöltődjenek
 - `game/` — Godot projekt
 - `builds/` — lokális exportok (nincs verziókövetve)
 
