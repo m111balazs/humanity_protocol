@@ -472,3 +472,93 @@ func _tick_income(delta: float) -> void:
 	stock_changed.emit()
 
 #endregion
+
+
+#region Mentés
+
+## A teljes városállapot JSON-ba írható formában. Az enumok névvel szerepelnek,
+## így a sorrendjük később is változhat.
+func get_save_data() -> Dictionary:
+	var stock: Dictionary = {}
+	for kind: int in _stock:
+		stock[ResourceKind.Id.find_key(kind)] = _stock[kind]
+	return {
+		"stock": stock,
+		"circuits_made": circuits_made,
+		"deposits": map.deposits.map(func(deposit: Deposit) -> Dictionary:
+			return {"amount": deposit.amount, "drones": deposit.assigned_drones}),
+		"buildings": buildings.filter(func(building: Building) -> bool:
+			return building != core).map(_building_to_data),
+		"drones": drones.map(_drone_to_data),
+	}
+
+
+## A setup() után hívható, csak a Magot tartalmazó városra.
+func load_save_data(data: Dictionary) -> void:
+	var stock: Dictionary = data.get("stock", {})
+	for kind_name: String in stock:
+		if ResourceKind.Id.has(kind_name):
+			_stock[ResourceKind.Id[kind_name]] = int(stock[kind_name])
+	circuits_made = int(data.get("circuits_made", 0))
+	var deposits: Array = data.get("deposits", [])
+	for i: int in mini(deposits.size(), map.deposits.size()):
+		map.deposits[i].amount = int(deposits[i].get("amount", map.deposits[i].amount))
+		map.deposits[i].assigned_drones = int(deposits[i].get("drones", 0))
+	for entry: Dictionary in data.get("buildings", []):
+		_load_building(entry)
+	_recalculate()
+	var saved_drones: Array = data.get("drones", [])
+	for i: int in mini(saved_drones.size(), drones.size()):
+		_load_drone(drones[i], saved_drones[i])
+	_recalculate()
+	stock_changed.emit()
+
+
+func _building_to_data(building: Building) -> Dictionary:
+	return {
+		"type": BuildingType.Id.find_key(building.type.id),
+		"cell": [building.cell.x, building.cell.y],
+		"deposit": map.deposits.find(building.deposit),
+		"progress": building.progress,
+		"enabled": building.enabled,
+		"timer": building.production_timer,
+	}
+
+
+func _load_building(data: Dictionary) -> void:
+	var type_name: String = data.get("type", "")
+	if not BuildingType.Id.has(type_name):
+		push_warning("Ismeretlen épület a mentésben: %s" % type_name)
+		return
+	var cell: Array = data["cell"]
+	var deposit_index: int = int(data.get("deposit", -1))
+	var building: Building = _create_building(
+		BuildingCatalog.get_type(BuildingType.Id[type_name]), Vector2i(int(cell[0]), int(cell[1])),
+		map.deposits[deposit_index] if deposit_index >= 0 else null)
+	building.progress = float(data.get("progress", 1.0))
+	building.enabled = bool(data.get("enabled", true))
+	building.production_timer = float(data.get("timer", 0.0))
+
+
+func _drone_to_data(drone: Drone) -> Dictionary:
+	return {
+		"state": Drone.State.find_key(drone.state),
+		"position": [drone.position.x, drone.position.y],
+		"deposit": map.deposits.find(drone.deposit),
+		"cargo_kind": ResourceKind.Id.find_key(drone.cargo_kind),
+		"cargo": drone.cargo,
+		"timer": drone.timer,
+	}
+
+
+func _load_drone(drone: Drone, data: Dictionary) -> void:
+	var point: Array = data["position"]
+	var deposit_index: int = int(data.get("deposit", -1))
+	drone.state = Drone.State.get(data.get("state", "IDLE"), Drone.State.IDLE)
+	drone.position = Vector2(point[0], point[1])
+	drone.deposit = map.deposits[deposit_index] if deposit_index >= 0 else null
+	drone.cargo_kind = ResourceKind.Id.get(data.get("cargo_kind", "METAL"), ResourceKind.Id.METAL)
+	drone.cargo = int(data.get("cargo", 0))
+	drone.timer = float(data.get("timer", 0.0))
+
+#endregion

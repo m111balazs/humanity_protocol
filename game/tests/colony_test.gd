@@ -19,6 +19,7 @@ func _ready() -> void:
 		_test_relay_chain,
 		_test_losing_hub_trims_drones,
 		_test_demolish,
+		_test_save_round_trip,
 		_test_full_playthrough,
 	]:
 		_reset()
@@ -157,6 +158,33 @@ func _test_demolish() -> void:
 	_check(_colony.get_placement_error(storage.type, Vector2(12, 0)) == "", "a hely felszabadul")
 	_colony.demolish(_colony.core)
 	_check(_colony.buildings.has(_colony.core), "a Mag nem bontható")
+
+
+## A mentés JSON-on átmegy, és a betöltött város ugyanúgy folytatódik.
+func _test_save_round_trip() -> void:
+	_build(BuildingType.Id.SOLAR, Vector2(12, 0))
+	_build(BuildingType.Id.HUB, Vector2(12, 4))
+	_build(BuildingType.Id.RELAY, _find_relay_spot(Vector2(48, -42)))
+	_build(BuildingType.Id.MINE, _colony.map.deposits[0].position)
+	_colony.assign_drones(_colony.map.deposits[0], 3)
+	_colony.assign_drones(_colony.map.deposits[1], 1)
+	_run(23.0)
+	_fill_stock()
+	_colony.place_building(BuildingType.Id.STORAGE, Vector2(12, -4))
+	_run(1.0)
+	var saved: String = JSON.stringify([_colony.get_save_data(), _objectives.get_save_data()])
+	var snr: float = SNRManager.snr
+	_run(60.0)
+	var expected: Dictionary = _colony.get_save_data()
+	_reset()
+	var data: Array = JSON.parse_string(saved)
+	_colony.load_save_data(data[0])
+	_objectives.load_save_data(data[1])
+	_check(JSON.stringify([_colony.get_save_data(), _objectives.get_save_data()]) == saved, "a betöltött állapot egyezik a mentettel")
+	_check(is_equal_approx(SNRManager.snr, snr), "a jelminőség is visszaáll")
+	_run(60.0)
+	var stock: Dictionary = _colony.get_save_data()["stock"]
+	_check(stock == expected["stock"], "betöltés után ugyanúgy termel")
 
 
 ## Csalás nélkül, valódi bevételből játssza végig a célokat.

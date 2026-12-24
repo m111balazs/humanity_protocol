@@ -48,6 +48,26 @@ func _ready() -> void:
 	controller.selection_changed.connect(hud.selection_panel.show_selection)
 	controller.build_mode_changed.connect(func(type: BuildingType) -> void: _terrain.set_grid_visible(type != null))
 	_on_snr_changed(SNRManager.snr)
+	if not GameState.pending_save.is_empty():
+		load_save_data(GameState.pending_save)
+		GameState.pending_save = {}
+
+
+## A játékállás JSON-ba írható formában.
+func get_save_data() -> Dictionary:
+	return {
+		"act": GameState.active_act,
+		"region": GameState.selected_region_id,
+		"colony": colony.get_save_data(),
+		"objectives": objectives.get_save_data(),
+	}
+
+
+func load_save_data(data: Dictionary) -> void:
+	GameState.active_act = int(data.get("act", GameState.FIRST_ACT))
+	GameState.selected_region_id = int(data.get("region", GameState.REGION_COUNT))
+	colony.load_save_data(data.get("colony", {}))
+	objectives.load_save_data(data.get("objectives", {}))
 
 
 func _process(delta: float) -> void:

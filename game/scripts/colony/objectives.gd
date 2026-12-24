@@ -109,3 +109,17 @@ func _is_gathering(kind: ResourceKind.Id) -> bool:
 
 func _active_relays() -> int:
 	return _colony.count_buildings(BuildingType.Id.RELAY, true)
+
+
+#region Mentés
+
+func get_save_data() -> Dictionary:
+	return {"step": Step.find_key(step), "listen_progress": listen_progress}
+
+
+func load_save_data(data: Dictionary) -> void:
+	step = Step.get(data.get("step", "GATHER"), Step.GATHER)
+	listen_progress = float(data.get("listen_progress", 0.0))
+	objective_changed.emit()
+
+#endregion
