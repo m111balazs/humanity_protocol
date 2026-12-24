@@ -23,11 +23,31 @@ Csak akkor kezdünk bele, ha az I–II. felvonás végigjátszható és a PC-bui
 - **Act IV (A leszálló flotta):** az Auditor és a három kérdés, stabilitás-mechanika, fázisváltás, adat-szkennelés, három befejezés (Áldozat, Átvétel, Szimbiózis).
 
 ## Nézetek és irányítási logika
-- **TPS (Third-Person):** mozgás, kézi/korai automatizált nyersanyag-gyűjtés és **minden dialógus** (külön FPS-mód nincs).
-- **3D Makró Térkép:** felülnézeti relé-, hálózat- és automatizálási áttekintés (nincs közvetlen párbeszéd).
+- **3D Makró Térkép:** jelenleg az egyetlen nézet. A városközelitől a teljes régióig zoomol, itt zajlik az építés, a nyersanyagszerzés és a relék kezelése.
+- **TPS (Third-Person):** elhalasztva (2026-12-24-i döntés), nem törölve. Addig a történet a vett adáson és a célokon keresztül jut el a játékoshoz.
+
+## Városmenedzsment (core loop)
+1. **Nyersanyag:** a fém- és kristálylelőhelyek a városi fennsíkon kívül vannak. A játékos drónokat oszt be, amelyek a Magba vagy a legközelebbi raktárba hordanak.
+2. **Építés:** a városi épületek csak a fennsíkra kerülhetnek, a relé bárhová a lefedettségen belül, a bányafej lefedett lelőhelyre.
+3. **Korlátok:** energia, szabad drónok és tárhely.
+4. **Terjeszkedés:** a relé növeli a lefedettséget, így elérhetők a távolabbi, nagyobb lelőhelyek. A második relétől áramkör is kell hozzá.
+5. **Dilemma:** a bányafej és a gyártósor gyors, de zajos. A 4-es adásához csend kell.
+
+| Épület | Hatás | Zaj |
+| :--- | :--- | :--- |
+| Mag | +8 energia, 4 drón, 150 tárhely, lefedettség | – |
+| Napelemmező | +6 energia | – |
+| Dróncsarnok | +3 drón | – |
+| Raktár | +150 tárhely, lerakodóhely | – |
+| Bányafej | dupla rakomány, gyorsabb rakodás | +7% |
+| Relétorony | lefedettség, −15% bolygózaj | – |
+| Gyártósor | 2 fém + 2 kristály → 1 áramkör, 2 drónt köt le | +6% |
+| Jelszűrő | elnyeli a gépzaj egy részét | −10% |
+
+**Célok sorrendben:** drónok beosztása, energia és drónok, első relé (I. felvonás vége), első bányafej, 10 áramkör, három relé, az adás végighallgatása legalább 85%-os jellel. A számok a `game/scripts/colony/building_catalog.gd` és `colony.gd` fájlban hangolhatók.
 
 ## SNR (Jel/Zaj) mechanika
 - Az `SNRManager` 0.0–1.0 közötti értéket tart fenn: 1.0 a tiszta jel, 0.0 a teljes zaj.
-- Hat a hangbusz-szűrőkre (low-pass/torzítás), a vizuális glitch/hologram shaderre és a TPS-dialógusok olvashatóságára.
+- Hat a vizuális glitch shaderre, a drónok sebességére és a vett adás olvashatóságára. A hangbusz-szűrő a hangokkal együtt készül el.
 - Az automatizálás növeli az átviteli kapacitást, de emelheti a hálózati zajt.
 - A 4-es adása az SNR szerint válik érthetővé: „Itt Négyes. Az ajtó zárva. Tizenkettő még odabent van.” A sávok a `vault/01_Lore/04_Act_II_Visszhangok.md` jegyzetben vannak.

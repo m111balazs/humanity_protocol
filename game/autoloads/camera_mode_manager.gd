@@ -1,5 +1,5 @@
 extends Node
-## A két fő nézet (TPS és 3D makró térkép) közötti váltás. A dialógusok TPS-ben futnak.
+## A nézetek közötti váltás. Egyelőre csak a makró térkép készült el, a TPS későbbre maradt.
 
 signal mode_changed(new_mode: Mode)
 
@@ -10,7 +10,7 @@ var current_mode: Mode:
 	get:
 		return _current_mode
 
-var _current_mode: Mode = Mode.TPS
+var _current_mode: Mode = Mode.MACRO_MAP
 
 
 func set_mode(new_mode: Mode) -> void:

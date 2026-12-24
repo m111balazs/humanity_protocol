@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/view/macro_map.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/colony/colony.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/colony/objectives.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/view/terrain_view.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/view/macro_camera.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/view/build_controller.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="7"]
+[ext_resource type="Shader" path="res://shaders/macro_grid.gdshader" id="8"]
+[ext_resource type="Shader" path="res://shaders/hologram.gdshader" id="9"]
+[ext_resource type="Shader" path="res://shaders/glitch_post.gdshader" id="10"]
+
+[sub_resource type="Environment" id="Environment_sky"]
+background_mode = 1
+background_color = Color(0.36, 0.16, 0.15, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.5, 0.62, 1)
+ambient_light_energy = 0.75
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.05
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.42, 0.2, 0.18, 1)
+fog_density = 0.6
+fog_depth_begin = 200.0
+fog_depth_end = 420.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_noise"]
+shader = ExtResource("10")
+
+[node name="MacroMap" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Colony" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Objectives" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sky")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-42, 35, 0)
+light_color = Color(1, 0.8, 0.58, 1)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 260.0
+
+[node name="Terrain" type="Node3D" parent="."]
+script = ExtResource("4")
+ground_shader = ExtResource("8")
+
+[node name="Views" type="Node3D" parent="."]
+
+[node name="MacroCamera" type="Camera3D" parent="."]
+script = ExtResource("5")
+current = true
+fov = 45.0
+near = 0.5
+far = 600.0
+
+[node name="BuildController" type="Node3D" parent="."]
+script = ExtResource("6")
+hologram_shader = ExtResource("9")
+
+[node name="NoiseLayer" type="CanvasLayer" parent="."]
+
+[node name="Noise" type="ColorRect" parent="NoiseLayer"]
+material = SubResource("ShaderMaterial_noise")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = 2
+script = ExtResource("7")

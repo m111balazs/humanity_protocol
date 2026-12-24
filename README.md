@@ -8,9 +8,20 @@ A 2187-es földfelszíni katasztrófa és a kényszerített evakuálás után a 
 A történet négy felvonásos. A jam-verzió az **I–II. felvonás**, a III–IV. nyújtott cél. A teljes lore a `vault/01_Lore/` mappában van (végig spoileres).
 
 ## Játékmenet és nézetek (Jam Scope)
-- **TPS (Third-Person):** mozgás, nyersanyag-gyűjtés, korai automatizálás-interakció és **dialógusok** (külön FPS-mód nélkül).
-- **3D Makró Térkép:** felülnézeti relé-, hálózat- és automatizálási áttekintés (a 12 régió/tesztalany a lore-ban jelenik meg, a jam-slice-ban szűkített játszható fókusszal).
-- **SNR (Jel/Zaj) mechanika:** vezérli a hangszűrőket, a vizuális glitch/hologram effekteket és a dialógusok olvashatóságát.
+- **3D Makró Térkép (ez készül most):** városépítés a Mag körül, drónos nyersanyagszerzés a várostól távolabbi lelőhelyeken, relék és automatizálás. A grafika egyelőre low poly.
+- **TPS (Third-Person):** elhalasztva, a városmenedzsment alapjai után dől el.
+- **SNR (Jel/Zaj) mechanika:** vezérli a hangszűrőket, a vizuális glitch effektet, a drónok sebességét és a vett adás olvashatóságát.
+
+## Irányítás
+| Gomb | Művelet |
+| :--- | :--- |
+| WASD / nyilak, jobb gombos húzás | térkép mozgatása |
+| Q / E, középső gombos húzás | forgatás |
+| Görgő | zoom |
+| M | váltás a város és a teljes makró térkép között |
+| 1–7, bal kattintás | épület kiválasztása és lerakása (Shift: több egymás után) |
+| Esc, jobb kattintás | építés megszakítása (az Esc a kijelölést is törli) |
+| Szóköz | szünet |
 
 ## Technikai stack és célplatform
 - **Motor:** Godot 4

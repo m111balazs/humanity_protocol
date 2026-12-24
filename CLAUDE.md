@@ -6,8 +6,9 @@
 - **Motor:** Godot 4 (GDScript / gdshader).
 - **Célplatform:** Kizárólag letölthető **PC** build (`builds/pc/`, gitignored). Nincs Android APK, nincs WebGL, nincs VR.
 - **Narratív scope:** 1–2 felvonásos (Act) vertikális szelet; 12 régió/tesztalany a lore-ban és a választóképernyőn, a jam-buildben 1–2 játszható régió.
-- **Kamerák és dialógus:** Két fő nézet: **TPS** (mozgás, gyűjtés, korai automatizálás-interakció és **minden dialógus**) ↔ **3D Makró Térkép** (relé- és hálózati áttekintés). **Nincs külön FPS-mód.**
-- **Fő mechanika (SNR):** Az `SNRManager` (0.0–1.0) értéke közvetlenül vezérli a hangbusz-szűrőt, a vizuális glitch/hologram shadert és a TPS-dialógusok olvashatóságát.
+- **Kamerák és dialógus:** Egyelőre egyetlen nézet van: a **3D Makró Térkép** (városmenedzsment, nyersanyagszerzés, relék). A **TPS** elhalasztva, nem törölve; ne kezdj bele külön kérés nélkül. **Nincs külön FPS-mód.**
+- **Grafika:** Egyelőre ideiglenes **low poly** modellek kódból (`game/scripts/view/low_poly_models.gd`), a végleges grafika a core featurek után jön.
+- **Fő mechanika (SNR):** Az `SNRManager` (0.0–1.0) értéke közvetlenül vezérli a hangbusz-szűrőt, a vizuális glitch/hologram shadert és a vett adás (később a dialógusok) olvashatóságát.
 
 ## 2. Kódolási és Architektúra Szabályok
 - A változtatások (diffek) legyenek kicsik, fókuszáltak és modulárisak.
