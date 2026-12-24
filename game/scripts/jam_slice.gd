@@ -4,3 +4,6 @@ extends Node3D
 
 func _ready() -> void:
 	SaveManager.begin_session($MacroMap)
+	# A szerkesztőből közvetlenül indítva nincs kivilágosodás, amire várni kellene.
+	if not GameFlow.is_busy():
+		GameFlow.gameplay_started.emit(true)

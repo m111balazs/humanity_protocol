@@ -44,6 +44,16 @@ Csak akkor kezdünk bele, ha az I–II. felvonás végigjátszható és a PC-bui
 | Gyártósor | 2 fém + 2 kristály → 1 áramkör, 2 drónt köt le | +6% |
 | Jelszűrő | elnyeli a gépzaj egy részét | −10% |
 
+**Építési idő:** valós időben telik, a gyorsítás nem rövidíti, szünetben áll.
+
+**Városszint:** tapasztalat építésből és küldetésekből jön, később világeseményekből és expedíciókból is. Minden szint +25 tárhelyet és egy képességpontot ad.
+
+**Képességfa:** egyetlen csomópont van benne, „Az ébredés” (+10% drónsebesség).
+
+**Küldetések:** a fő küldetések sorban követik egymást, mellettük négy mellékküldetés van. Egyszerre egy küldetés követhető. A fontos lépéseket dialógus kíséri, közben a játék megáll.
+
+**Nyelv:** az alap az angol, mellette német és magyar.
+
 **Célok sorrendben:** drónok beosztása, energia és drónok, első relé (I. felvonás vége), első bányafej, 10 áramkör, három relé, az adás végighallgatása legalább 85%-os jellel. A számok a `game/scripts/colony/building_catalog.gd` és `colony.gd` fájlban hangolhatók.
 
 ## SNR (Jel/Zaj) mechanika

@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://ckwk00hb4xh0f"
-path="res://.godot/imported/Rajdhani-Medium.ttf-80a0a41bf8f966255c75f1e73b83ce7b.fontdata"
+uid="uid://b230pogoxp1hw"
+path="res://.godot/imported/chakra-petch-latin-600-normal.woff2-e009c2c9dbc7ee9cd60b7a8af3208aa8.fontdata"
 
 [deps]
 
-source_file="res://fonts/Rajdhani-Medium.ttf"
-dest_files=["res://.godot/imported/Rajdhani-Medium.ttf-80a0a41bf8f966255c75f1e73b83ce7b.fontdata"]
+source_file="res://ui/fonts/chakra-petch-latin-600-normal.woff2"
+dest_files=["res://.godot/imported/chakra-petch-latin-600-normal.woff2-e009c2c9dbc7ee9cd60b7a8af3208aa8.fontdata"]
 
 [params]
 

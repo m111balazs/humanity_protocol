@@ -4,22 +4,22 @@ extends RefCounted
 ## (vault/01_Lore/04_Act_II_Visszhangok.md).
 
 const CLEAR_SNR: float = 0.85
-const NO_SIGNAL: String = "Nincs vehető adás. Relétorony szükséges."
+const NO_SIGNAL: String = "DLG_FOUR_NONE"
 
 
-## Ennyi működő relé mellett, ilyen SNR-nél ez hallatszik.
-static func get_text(relay_count: int, snr: float) -> String:
+## Ennyi működő relé mellett, ilyen SNR-nél ez hallatszik (fordítási kulcs).
+static func get_text_key(relay_count: int, snr: float) -> String:
 	if relay_count == 0:
 		return NO_SIGNAL
 	if relay_count < 3:
-		return "„…Tizenkettő…”"
+		return "DLG_FOUR_WORD"
 	if snr < 0.3:
-		return "„…tt …gy… …jtó… …va…”"
+		return "DLG_FOUR_0"
 	if snr < 0.6:
-		return "„Itt Négy… Az ajtó zár… Tizenk…”"
+		return "DLG_FOUR_1"
 	if not is_clear(snr):
-		return "„Itt Négyes. Az ajtó zárva. Tizenkettő még…”"
-	return "„Itt Négyes. Az ajtó zárva. Tizenkettő még odabent van.”"
+		return "DLG_FOUR_2"
+	return "DLG_FOUR_3"
 
 
 static func is_clear(snr: float) -> bool:

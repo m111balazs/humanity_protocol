@@ -29,6 +29,8 @@ var _splash: Tween
 
 func _ready() -> void:
 	add_child(_stage)
+	# A háttérben halkabban fut a jel, hogy ne vonja el a figyelmet a menüről.
+	_stage.network.set_shader_parameter(&"line_color", UiStyle.ACCENT.darkened(0.45))
 	_create_fog()
 	_camera.fov = 48.0
 	_camera.far = 900.0

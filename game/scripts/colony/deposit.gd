@@ -4,7 +4,8 @@ extends RefCounted
 
 const RADIUS: float = 5.0
 
-var display_name: String
+## Fordítási kulcs.
+var name_key: String
 var resource: ResourceKind.Id
 var position: Vector2
 var amount: int
@@ -13,8 +14,8 @@ var assigned_drones: int = 0
 var mine: Building
 
 
-func _init(p_name: String, p_resource: ResourceKind.Id, p_position: Vector2, p_amount: int) -> void:
-	display_name = p_name
+func _init(p_name_key: String, p_resource: ResourceKind.Id, p_position: Vector2, p_amount: int) -> void:
+	name_key = p_name_key
 	resource = p_resource
 	position = p_position
 	amount = p_amount

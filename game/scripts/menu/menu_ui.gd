@@ -2,38 +2,38 @@ class_name MenuUi
 extends RefCounted
 ## A főmenü és a szünetmenü közös elemei. A szövegek fordítási kulcsok.
 
-const FONT: FontFile = preload("res://fonts/Rajdhani-Medium.ttf")
-const BOLD_FONT: FontFile = preload("res://fonts/Rajdhani-SemiBold.ttf")
 const HOVER_SOUND: AudioStream = preload("res://audio/sfx/ui_hover.ogg")
 const ACCEPT_SOUND: AudioStream = preload("res://audio/sfx/ui_accept.ogg")
 const HOVER_COLOR: Color = Color(0.5, 0.94, 1.0, 0.1)
 
 
 static func create_theme() -> Theme:
-	var theme: Theme = UiStyle.create_theme()
-	theme.default_font = FONT
-	theme.default_font_size = 22
+	# Másolat, mert a játékbeli felület ugyanezt a témát használja.
+	var theme: Theme = UiStyle.create_theme().duplicate()
+	theme.default_font_size = 20
+	for control: StringName in [&"OptionButton", &"CheckButton"]:
+		theme.set_stylebox(&"focus", control, UiStyle.box(Color.TRANSPARENT, 9, UiStyle.ACCENT))
 	return theme
 
 
-static func label(text: String, font_size: int = 22, color: Color = UiStyle.TEXT) -> Label:
-	var result: Label = UiStyle.label(text, color, font_size)
-	result.add_theme_font_override(&"font", FONT)
-	return result
+static func get_bold_font() -> Font:
+	return UiStyle.create_theme().get_font(&"font", &"Button")
+
+
+static func label(text: String, font_size: int = 20, color: Color = UiStyle.TEXT) -> Label:
+	return UiStyle.label(text, color, font_size)
 
 
 static func title(text: String) -> Label:
-	var result: Label = label(text, 34, UiStyle.ACCENT)
-	result.add_theme_font_override(&"font", BOLD_FONT)
-	return result
+	return UiStyle.heading(text, UiStyle.ACCENT, 32)
 
 
 ## Balra zárt menüpont, amelyet kijelöléskor ciánkék vonal jelöl. Billentyűzettel is bejárható.
-static func item(text: String, action: Callable, font_size: int = 28) -> Button:
+static func item(text: String, action: Callable, font_size: int = 25) -> Button:
 	var result := Button.new()
 	result.text = text
 	result.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	result.add_theme_font_override(&"font", BOLD_FONT)
+	result.add_theme_font_override(&"font", get_bold_font())
 	result.add_theme_font_size_override(&"font_size", font_size)
 	result.add_theme_color_override(&"font_color", UiStyle.TEXT)
 	for state: StringName in [&"font_hover_color", &"font_focus_color", &"font_pressed_color", &"font_hover_pressed_color"]:

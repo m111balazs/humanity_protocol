@@ -21,6 +21,7 @@ func setup(p_deposit: Deposit, ground_height: float, index: int) -> void:
 		add_child(wreck)
 		add_child(_create_smoke())
 	_label = Label3D.new()
+	_label.font = UiStyle.create_theme().default_font
 	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_label.fixed_size = true
 	_label.pixel_size = 0.0007
@@ -34,10 +35,10 @@ func setup(p_deposit: Deposit, ground_height: float, index: int) -> void:
 
 
 func refresh() -> void:
-	var amount: String = str(deposit.amount) if deposit.amount > 0 else "kimerült"
-	_label.text = "%s\n%s: %s" % [deposit.display_name, ResourceKind.NAMES[deposit.resource], amount]
+	var amount: String = str(deposit.amount) if deposit.amount > 0 else tr("HUD_DEPLETED")
+	_label.text = "%s\n%s: %s" % [tr(deposit.name_key), ResourceKind.get_display_name(deposit.resource), amount]
 	if deposit.assigned_drones > 0:
-		_label.text += "  ·  %d drón" % deposit.assigned_drones
+		_label.text += "  ·  " + tr("HUD_DRONE_COUNT") % deposit.assigned_drones
 
 
 func get_bounds() -> AABB:

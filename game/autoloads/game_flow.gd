@@ -39,6 +39,7 @@ func _ready() -> void:
 	_loading.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_loading.add_theme_constant_override(&"separation", 18)
 	_loading.visible = false
+	_loading.theme = MenuUi.create_theme()
 	_black.add_child(_loading)
 	_loading_mark.custom_minimum_size = Vector2(120, 120)
 	_loading_mark.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

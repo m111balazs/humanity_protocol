@@ -9,6 +9,8 @@ const AUTO_SLOT: String = "auto"
 const OLD_AUTO_SLOT: String = "auto_old"
 const MANUAL_SLOTS: Array[String] = ["slot_1", "slot_2", "slot_3", "slot_4", "slot_5"]
 const AUTOSAVE_TIME: float = 120.0
+## Ennél hosszabb képkocka szünet vagy töltés volt, nem játék.
+const MAX_STEP: float = 0.5
 
 ## A tesztek külön mappát használnak.
 var directory: String = "user://saves"
@@ -16,18 +18,21 @@ var directory: String = "user://saves"
 var playtime: float = 0.0
 
 var _city: MacroMap
+var _last_ticks: int = 0
 var _autosave_timer: float = 0.0
 ## Egy másik játékmenet automatikus mentését nem írjuk felül, hanem félretesszük.
 var _keep_old_auto: bool = false
 
 
-func _process(delta: float) -> void:
+## Saját órát használ, mert a játék sebessége nem számít bele a játékidőbe. A szünetmenüben áll.
+func _process(_delta: float) -> void:
+	var ticks: int = Time.get_ticks_msec()
+	var elapsed: float = minf((ticks - _last_ticks) / 1000.0, MAX_STEP)
+	_last_ticks = ticks
 	if _city == null:
 		return
-	# A játék gyorsítása nem számít bele a játékidőbe.
-	var real_delta: float = delta / Engine.time_scale if Engine.time_scale > 0.0 else 0.0
-	playtime += real_delta
-	_autosave_timer += real_delta
+	playtime += elapsed
+	_autosave_timer += elapsed
 	if _autosave_timer >= AUTOSAVE_TIME:
 		autosave()
 

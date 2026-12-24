@@ -19,12 +19,12 @@ var _heights: PackedFloat32Array = []
 
 func _init(noise_seed: int = 442) -> void:
 	deposits = [
-		Deposit.new("Füstölgő roncs", ResourceKind.Id.METAL, Vector2(33, 10), 700),
-		Deposit.new("Közeli kristálymező", ResourceKind.Id.CRYSTAL, Vector2(-26, -24), 700),
-		Deposit.new("Vasgerinc", ResourceKind.Id.METAL, Vector2(48, -42), 2500),
-		Deposit.new("Ködös kristálymező", ResourceKind.Id.CRYSTAL, Vector2(-60, 18), 2500),
-		Deposit.new("Déli kristálymező", ResourceKind.Id.CRYSTAL, Vector2(14, 62), 2500),
-		Deposit.new("Szondatemető", ResourceKind.Id.METAL, Vector2(-14, -68), 2500),
+		Deposit.new("DEPOSIT_WRECK", ResourceKind.Id.METAL, Vector2(33, 10), 700),
+		Deposit.new("DEPOSIT_NEAR_CRYSTAL", ResourceKind.Id.CRYSTAL, Vector2(-26, -24), 700),
+		Deposit.new("DEPOSIT_IRON_RIDGE", ResourceKind.Id.METAL, Vector2(48, -42), 2500),
+		Deposit.new("DEPOSIT_MIST_CRYSTAL", ResourceKind.Id.CRYSTAL, Vector2(-60, 18), 2500),
+		Deposit.new("DEPOSIT_SOUTH_CRYSTAL", ResourceKind.Id.CRYSTAL, Vector2(14, 62), 2500),
+		Deposit.new("DEPOSIT_PROBE_GRAVEYARD", ResourceKind.Id.METAL, Vector2(-14, -68), 2500),
 	]
 	_generate_heights(noise_seed)
 

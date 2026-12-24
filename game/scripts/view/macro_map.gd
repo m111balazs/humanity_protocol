@@ -13,7 +13,8 @@ var _drone_slot: int = 0
 var _label_timer: float = 0.0
 
 @onready var colony: Colony = $Colony
-@onready var objectives: Objectives = $Objectives
+@onready var quest_log: QuestLog = $QuestLog
+@onready var speed: GameSpeed = $GameSpeed
 @onready var hud: Hud = $Hud
 @onready var camera: MacroCamera = $MacroCamera
 @onready var controller: BuildController = $BuildController
@@ -23,6 +24,8 @@ var _label_timer: float = 0.0
 
 
 func _ready() -> void:
+	var save_data: Dictionary = GameState.pending_save
+	GameState.pending_save = {}
 	CameraModeManager.set_mode(CameraModeManager.Mode.MACRO_MAP)
 	SNRManager.reset()
 	GameState.reset()
@@ -40,34 +43,58 @@ func _ready() -> void:
 	colony.network_changed.connect(_on_network_changed)
 	SNRManager.snr_changed.connect(_on_snr_changed)
 	colony.setup(map)
-	objectives.setup(colony)
+	if not save_data.is_empty():
+		GameState.selected_region_id = int(save_data.get("region", GameState.REGION_COUNT))
+		colony.load_save_data(save_data.get("colony", {}))
 	controller.setup(colony, camera, _get_selectable_views)
-	hud.setup(colony, objectives)
+	hud.setup(colony, quest_log, speed)
 	hud.build_bar.build_requested.connect(controller.start_build)
 	controller.hint_changed.connect(hud.build_bar.set_hint)
 	controller.selection_changed.connect(hud.selection_panel.show_selection)
 	controller.build_mode_changed.connect(func(type: BuildingType) -> void: _terrain.set_grid_visible(type != null))
 	_on_snr_changed(SNRManager.snr)
-	if not GameState.pending_save.is_empty():
-		load_save_data(GameState.pending_save)
-		GameState.pending_save = {}
+	_connect_story()
+	_wait_for_intro()
+	# Utoljára indul, mert azonnal jelzi a nyitó küldetéseket.
+	quest_log.setup(colony, save_data.get("quests", {}))
 
 
-## A játékállás JSON-ba írható formában.
+## A játékállás JSON-ba írható formában. Betöltése a GameState.pending_save-en át megy.
 func get_save_data() -> Dictionary:
 	return {
-		"act": GameState.active_act,
 		"region": GameState.selected_region_id,
 		"colony": colony.get_save_data(),
-		"objectives": objectives.get_save_data(),
+		"quests": quest_log.get_save_data(),
 	}
 
 
-func load_save_data(data: Dictionary) -> void:
-	GameState.active_act = int(data.get("act", GameState.FIRST_ACT))
-	GameState.selected_region_id = int(data.get("region", GameState.REGION_COUNT))
-	colony.load_save_data(data.get("colony", {}))
-	objectives.load_save_data(data.get("objectives", {}))
+func _connect_story() -> void:
+	quest_log.quest_started.connect(func(quest: Quest) -> void:
+		hud.dialogue.play(DialogueCatalog.get_start_lines(quest)))
+	quest_log.quest_completed.connect(func(quest: Quest) -> void:
+		hud.toasts.show_toast(tr("HUD_TOAST_QUEST") % [quest.get_title(), quest.xp], UiStyle.ACCENT)
+		hud.dialogue.play(DialogueCatalog.get_done_lines(quest)))
+	colony.city.level_changed.connect(func(level: int) -> void:
+		hud.toasts.show_toast(tr("HUD_TOAST_LEVEL") % level, UiStyle.AMBER))
+	colony.building_finished.connect(func(building: Building) -> void:
+		hud.toasts.show_toast(tr("HUD_TOAST_BUILT") % building.type.get_display_name()))
+	hud.dialogue.opened.connect(_on_dialogue_opened)
+	hud.dialogue.finished.connect(speed.set_held.bind(false))
+
+
+## Ha a játék a menüből indul, a nyitó dialógus megvárja a kivilágosodást.
+func _wait_for_intro() -> void:
+	var flow: Node = get_node_or_null(^"/root/GameFlow")
+	if flow == null or not flow.has_signal(&"gameplay_started"):
+		return
+	hud.dialogue.waiting = true
+	flow.connect(&"gameplay_started", func(_is_new_game: bool) -> void:
+		hud.dialogue.waiting = false, CONNECT_ONE_SHOT)
+
+
+func _on_dialogue_opened() -> void:
+	controller.cancel_build()
+	speed.set_held(true)
 
 
 func _process(delta: float) -> void:

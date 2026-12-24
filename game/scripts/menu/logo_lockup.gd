@@ -30,14 +30,14 @@ func _init() -> void:
 
 func _create_word(text: String, color: Color) -> Label:
 	var font := FontVariation.new()
-	font.base_font = MenuUi.BOLD_FONT
-	font.spacing_glyph = 12
+	font.base_font = MenuUi.get_bold_font()
+	font.spacing_glyph = 10
 	var word := Label.new()
 	word.text = text
 	word.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	word.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	word.add_theme_font_override(&"font", font)
-	word.add_theme_font_size_override(&"font_size", 92)
+	word.add_theme_font_size_override(&"font_size", 84)
 	word.add_theme_color_override(&"font_color", color)
 	add_child(word)
 	return word
