@@ -19,7 +19,7 @@
 **Minden jelentősebb munkamenet, funkció, refactor vagy scope-döntés végén automatikusan hajtsd végre az alábbiakat:**
 
 ### A. Napi DevLog létrehozása / frissítése
-- Helye: `vault/05_DevLog_Jam/YYYY-MM-DD-<rovid-tema>.md` (az aznapi dátummal).
+- Helye: `vault/05_Devlog_Jam/YYYY-MM-DD-<rovid-tema>.md` (az aznapi dátummal).
 - Ha aznapra már létezik DevLog-fájl, **frissítsd** azt új szekcióval vagy bővítsd a pontokat; ne duplikáld feleslegesen.
 - **`docs/CREDITS_AND_AI.md`:** Minden új AI-generált vagy külső elem (kód, 3D modell, hang, zene, shader, textúra) esetén azonnal vegyél fel új sort a táblázatba. Az **Eszköz / Forrás** oszlopban **mindig jelöld meg a ténylegesen részt vevő ágenst/eszközt** (pl. `Codex` vagy `Claude Code`, ha mindketten dolgoztak rajta, akkor `Codex + Claude Code`), a **Licenc / Megjegyzés** oszlopban pedig tüntesd fel, hogy AI-támogatott/generált elem-e.
 - **Kötelező formátum** (az `2026-12-24-setup.md` mintájára):

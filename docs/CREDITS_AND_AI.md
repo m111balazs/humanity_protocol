@@ -11,7 +11,8 @@ Ezt a fájlt folyamatosan frissíteni kell, hogy az itch.io-s leírásban a kül
 | Típus | Fájl / Mappa | Eszköz / Forrás | Licenc / Megjegyzés | Felhasználás (kód/shader/asset) |
 | :--- | :--- | :--- | :--- | :--- |
 | Kód | `game/autoloads/` | Claude Code (AI-támogatott) | Saját projekt | Váz-autoloadok / állapotgép |
-| Kód / Doksik | `AGENTS.md`, `game/scripts/` | Codex (AI-támogatott) | Saját projekt | Ágens-szabályok, implementáció / javítás |
+| Doksik | `CLAUDE.md`, `AGENTS.md` | Codex + Claude Code (AI-támogatott) | Saját projekt | Ágens-szabályok |
+| Kód | `game/scripts/` | Codex (AI-támogatott) | Saját projekt | Implementáció / javítás |
 | 3D modell | `assets_raw/models/` | Sculta | Ellenőrizendő | Relé, kapszula, kristály, hologram |
 | Hang / Zene | `game/audio/` | [Kitöltendő] | [CC / AI / Saját] | Ambient, zajréteg, SFX |
 | Shader | `game/shaders/` | [Codex / Claude Code / Saját] | Saját projekt | Hologram, glitch, makró rács |
