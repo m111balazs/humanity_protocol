@@ -13,10 +13,11 @@ Ezt a fájlt folyamatosan frissíteni kell, hogy az itch.io-s leírásban a kül
 | Kód | `game/autoloads/` | Claude Code (AI-támogatott) | Saját projekt | Váz-autoloadok / állapotgép |
 | Doksik | `CLAUDE.md`, `AGENTS.md` | Codex + Claude Code (AI-támogatott) | Saját projekt | Ágens-szabályok |
 | Doksik | `docs/GAME_SPEC.md`, `docs/ARCHITECTURE.md`, `README.md` | Claude Code (AI-támogatott) | Saját projekt | Specifikáció és leírás igazítása a történethez |
-| Kód | `game/scripts/` | Codex (AI-támogatott) | Saját projekt | Implementáció / javítás |
+| Kód | `game/scripts/`, `game/tests/`, `game/scenes/modes/macro_map/` | Claude Code (AI-generált) | Saját projekt | Városmenedzsment, makró térkép, kezelőfelület, tesztek |
+| 3D modell | `game/scripts/view/low_poly_models.gd` | Claude Code (AI-generált, kódból épített) | Saját projekt | Ideiglenes low poly épületek, drón, lelőhelyek, roncs |
 | 3D modell | `assets_raw/models/` | Sculta | Ellenőrizendő | Relé, kapszula, kristály, hologram |
 | Hang / Zene | `game/audio/` | [Kitöltendő] | [CC / AI / Saját] | Ambient, zajréteg, SFX |
-| Shader | `game/shaders/` | [Codex / Claude Code / Saját] | Saját projekt | Hologram, glitch, makró rács |
+| Shader | `game/shaders/` | Claude Code (AI-generált) | Saját projekt | Hologram, glitch, makró rács |
 | Projektfájl / Jelenet | `game/project.godot`, `game/export_presets.cfg`, `game/scenes/main/` | Claude Code (AI-generált) | Saját projekt | Godot-projekt, Windows-exportbeállítás, belépő jelenet |
 | Hangbusz | `game/audio/buses/default_bus_layout.tres` | Claude Code (AI-generált) | Saját projekt | Üres hangbusz-kiosztás |
 | Lore / Szöveg | `vault/01_Lore/` | Claude Code (AI-generált), a készítő AI-jal generált vázlata alapján | Saját projekt | Történet, karakterek, régiók, naplószövegek |
