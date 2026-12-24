@@ -14,6 +14,12 @@ config/name="New Game Project"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+CameraModeManager="*uid://i8orfwfrfd27"
+GameState="*uid://cr2qgej3uk3pa"
+SnrManager="*uid://j480gvsxaidx"
+
 [display]
 
 window/stretch/mode="canvas_items"
