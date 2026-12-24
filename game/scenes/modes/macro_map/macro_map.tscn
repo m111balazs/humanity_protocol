@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/view/macro_map.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/colony/colony.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/colony/objectives.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/story/quest_log.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/view/terrain_view.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/view/macro_camera.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/view/build_controller.gd" id="6"]
@@ -10,6 +10,7 @@
 [ext_resource type="Shader" path="res://shaders/macro_grid.gdshader" id="8"]
 [ext_resource type="Shader" path="res://shaders/hologram.gdshader" id="9"]
 [ext_resource type="Shader" path="res://shaders/glitch_post.gdshader" id="10"]
+[ext_resource type="Script" path="res://scripts/view/game_speed.gd" id="11"]
 
 [sub_resource type="Environment" id="Environment_sky"]
 background_mode = 1
@@ -37,8 +38,11 @@ script = ExtResource("1")
 [node name="Colony" type="Node" parent="."]
 script = ExtResource("2")
 
-[node name="Objectives" type="Node" parent="."]
+[node name="QuestLog" type="Node" parent="."]
 script = ExtResource("3")
+
+[node name="GameSpeed" type="Node" parent="."]
+script = ExtResource("11")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_sky")

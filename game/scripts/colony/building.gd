@@ -11,6 +11,7 @@ var progress: float = 0.0
 var enabled: bool = true
 ## Ténylegesen működik-e (kész, bekapcsolt, van energia, lefedettség, személyzet).
 var active: bool = false
+## Fordítási kulcs.
 var status: String = ""
 ## Csak bányafejnél: a lelőhely, amelyen áll.
 var deposit: Deposit
@@ -19,6 +20,11 @@ var production_timer: float = 0.0
 
 func is_finished() -> bool:
 	return progress >= 1.0
+
+
+## Hátralévő építési idő valós másodpercben.
+func get_remaining_time() -> float:
+	return (1.0 - progress) * type.build_time
 
 
 func can_toggle() -> bool:

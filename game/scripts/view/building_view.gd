@@ -10,6 +10,8 @@ var building: Building
 
 var _mesh: MeshInstance3D
 var _marker: Label3D
+## Hátralévő építési idő.
+var _countdown: Label3D
 
 
 func setup(p_building: Building, ground_height: float) -> void:
@@ -18,6 +20,17 @@ func setup(p_building: Building, ground_height: float) -> void:
 	_mesh = MeshInstance3D.new()
 	_mesh.mesh = LowPolyModels.building(building.type.id)
 	add_child(_mesh)
+	_countdown = Label3D.new()
+	_countdown.font = UiStyle.create_theme().default_font
+	_countdown.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_countdown.fixed_size = true
+	_countdown.pixel_size = 0.0008
+	_countdown.font_size = 30
+	_countdown.outline_size = 12
+	_countdown.no_depth_test = true
+	_countdown.modulate = UiStyle.ACCENT
+	_countdown.position.y = _mesh.mesh.get_aabb().size.y + 1.0
+	add_child(_countdown)
 	_marker = Label3D.new()
 	_marker.text = "!"
 	_marker.modulate = LowPolyModels.AMBER
@@ -27,14 +40,17 @@ func setup(p_building: Building, ground_height: float) -> void:
 	_marker.no_depth_test = true
 	_marker.position.y = _mesh.mesh.get_aabb().size.y + 1.4
 	add_child(_marker)
+	_countdown.visible = not building.is_finished()
 	refresh()
 
 
 func _process(_delta: float) -> void:
 	if not building.is_finished():
 		_mesh.scale.y = lerpf(0.08, 1.0, building.progress)
+		_countdown.text = tr("HUD_SECONDS") % ceili(building.get_remaining_time())
 	elif _mesh.scale.y < 1.0:
 		_mesh.scale.y = 1.0
+		_countdown.visible = false
 
 
 ## A működési állapot változásakor hívandó.

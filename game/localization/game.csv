@@ -1,0 +1,175 @@
+keys,en,de,hu
+BUILDING_CORE_NAME,Core,Kern,Mag
+BUILDING_CORE_DESC,The heart of the city. Drones deliver everything here.,Das Herz der Stadt. Die Drohnen liefern alles hierher.,A város szíve. A drónok ide hordanak mindent.
+BUILDING_SOLAR_NAME,Solar field,Solarfeld,Napelemmező
+BUILDING_SOLAR_DESC,A silent source of energy.,Eine lautlose Energiequelle.,Csendes energiaforrás.
+BUILDING_HUB_NAME,Drone hall,Drohnenhalle,Dróncsarnok
+BUILDING_HUB_DESC,Adds worker drones to the city.,Liefert der Stadt neue Arbeitsdrohnen.,Új munkadrónokat ad a városnak.
+BUILDING_STORAGE_NAME,Depot,Lager,Raktár
+BUILDING_STORAGE_DESC,Raises storage. Drones can unload here too.,Mehr Lagerplatz. Drohnen können auch hier abladen.,"Növeli a tárhelyet, és a drónok ide is lerakodhatnak."
+BUILDING_MINE_NAME,Mining head,Förderkopf,Bányafej
+BUILDING_MINE_DESC,"Built on a deposit. Drones load faster and carry more, but the machine is noisy.","Wird auf ein Vorkommen gebaut. Drohnen laden schneller und mehr, aber die Maschine rauscht.","Lelőhelyre építhető. A drónok gyorsabban és többet raknak meg, de a gép zajos."
+BUILDING_RELAY_NAME,Relay tower,Relaisturm,Relétorony
+BUILDING_RELAY_DESC,Extends coverage and clears the signal.,Erweitert die Abdeckung und klärt das Signal.,"Kiterjeszti a lefedettséget, és tisztítja a jelet."
+BUILDING_FABRICATOR_NAME,Fabricator,Fertigung,Gyártósor
+BUILDING_FABRICATOR_DESC,Turns 2 metal and 2 crystal into 1 circuit. Occupies two drones and is noisy.,Macht aus 2 Metall und 2 Kristall 1 Schaltkreis. Bindet zwei Drohnen und rauscht.,"2 fémből és 2 kristályból 1 áramkört készít. Két drónt köt le, és zajos."
+BUILDING_FILTER_NAME,Signal filter,Signalfilter,Jelszűrő
+BUILDING_FILTER_DESC,Absorbs part of the machine noise.,Schluckt einen Teil des Maschinenrauschens.,Elnyeli a gépek zajának egy részét.
+RES_METAL_NAME,Metal,Metall,Fém
+RES_METAL_DESC,Hull plates and ore from beyond the plateau. Some pieces look too new to have crashed long ago.,Hüllenplatten und Erz von jenseits des Plateaus. Manche Stücke wirken zu neu für einen alten Absturz.,Burkolatlemezek és érc a fennsíkon túlról. Némelyik darab túl új egy régi zuhanáshoz.
+RES_CRYSTAL_NAME,Crystal,Kristall,Kristály
+RES_CRYSTAL_DESC,It grows like a plant and conducts like an antenna. Nobody remembers planting it.,"Wächst wie eine Pflanze und leitet wie eine Antenne. Niemand erinnert sich, es gepflanzt zu haben.","Úgy nő, mint egy növény, és úgy vezet, mint egy antenna. Senki sem emlékszik, ki ültette."
+RES_CIRCUIT_NAME,Circuit,Schaltkreis,Áramkör
+RES_CIRCUIT_DESC,Made in fabricators. Further relays and signal filters need it.,Entsteht in der Fertigung. Weitere Relais und Signalfilter brauchen ihn.,Gyártósoron készül. A további relékhez és a jelszűrőhöz kell.
+DEPOSIT_WRECK,Smoking wreck,Rauchendes Wrack,Füstölgő roncs
+DEPOSIT_NEAR_CRYSTAL,Near crystal field,Nahes Kristallfeld,Közeli kristálymező
+DEPOSIT_IRON_RIDGE,Iron ridge,Eisengrat,Vasgerinc
+DEPOSIT_MIST_CRYSTAL,Misty crystal field,Nebliges Kristallfeld,Ködös kristálymező
+DEPOSIT_SOUTH_CRYSTAL,Southern crystal field,Südliches Kristallfeld,Déli kristálymező
+DEPOSIT_PROBE_GRAVEYARD,Probe graveyard,Sondenfriedhof,Szondatemető
+HUD_ERROR_DEPOSIT_ONLY,Can only be built on a deposit,Nur auf einem Vorkommen baubar,Csak lelőhelyre építhető
+HUD_ERROR_HAS_MINE,There is already a mining head here,Hier steht schon ein Förderkopf,Itt már van bányafej
+HUD_ERROR_NO_COVERAGE,Outside relay coverage,Außerhalb der Relaisabdeckung,Nincs relélefedettség
+HUD_ERROR_CITY_ONLY,Can only be built in the city,Nur in der Stadt baubar,Csak a városban építhető
+HUD_ERROR_OCCUPIED,This spot is taken,Dieser Platz ist belegt,Foglalt hely
+HUD_ERROR_STEEP,Too steep,Zu steil,Túl meredek
+HUD_ERROR_RESOURCES,Not enough resources,Nicht genug Rohstoffe,Nincs elég nyersanyag
+HUD_STATUS_BUILDING,Under construction,Im Bau,Épül
+HUD_STATUS_OFF,Switched off,Ausgeschaltet,Kikapcsolva
+HUD_STATUS_NO_POWER,Not enough energy,Nicht genug Energie,Nincs elég energia
+HUD_STATUS_ACTIVE,Running,In Betrieb,Működik
+HUD_STATUS_NO_DRONE,No free drones,Keine freie Drohne,Nincs szabad drón
+HUD_STATUS_DISCONNECTED,No link to the Core,Keine Verbindung zum Kern,Nincs kapcsolat a Maggal
+HUD_STATUS_FULL,Storage is full,Das Lager ist voll,Megtelt a raktár
+HUD_STATUS_WAITING,Waiting for resources,Wartet auf Rohstoffe,Nyersanyagra vár
+HUD_ENERGY,Energy,Energie,Energia
+HUD_ENERGY_TOOLTIP,Energy in use / available,Energie genutzt / verfügbar,Használt / elérhető energia
+HUD_DRONES_TOOLTIP,Free drones / all drones,Freie Drohnen / alle Drohnen,Szabad / összes drón
+HUD_SIGNAL_TOOLTIP,"Signal quality. Machines add noise, relays and filters clear it.","Signalqualität. Maschinen rauschen, Relais und Filter klären.","Jelminőség. A gépek zajosak, a relék és a szűrők tisztítanak."
+HUD_STOCK_TOOLTIP,"%s: %d of %d, +%d per minute","%s: %d von %d, +%d pro Minute","%s: %d / %d, +%d percenként"
+HUD_CITY_LEVEL,City level %d,Stadtstufe %d,%d. szintű város
+HUD_PAUSE,Pause,Pause,Szünet
+HUD_CONTROLS,"W/S, arrows: move · A/D: rotate · Wheel: zoom · M: macro map · 1–7: build · Space: pause · Ctrl+Space: speed","W/S, Pfeile: bewegen · A/D: drehen · Mausrad: Zoom · M: Makrokarte · 1–7: bauen · Leertaste: Pause · Strg+Leertaste: Tempo","W/S, nyilak: mozgás · A/D: forgatás · Görgő: zoom · M: makró térkép · 1–7: építés · Szóköz: szünet · Ctrl+Szóköz: sebesség"
+HUD_BUILD_HINT,Left click: build. Shift: build several,Linksklick: bauen. Umschalt: mehrere bauen,Bal kattintás: építés. Shift: több egymás után
+HUD_BUILD_TIME,Build time: %d s,Bauzeit: %d s,Építési idő: %d mp
+HUD_SECONDS,%d s,%d s,%d mp
+HUD_POWER_OUTPUT,Energy: +%d,Energie: +%d,Energia: +%d
+HUD_POWER_USE,Energy use: %d,Energiebedarf: %d,Energiaigény: %d
+HUD_DRONES_PROVIDED,Drones: +%d,Drohnen: +%d,Drónok: +%d
+HUD_STORAGE_BONUS,Storage: +%d,Lagerplatz: +%d,Tárhely: +%d
+HUD_NOISE,Noise: +%d%%,Rauschen: +%d%%,Zaj: +%d%%
+HUD_NOISE_FILTER,Machine noise: %d%%,Maschinenrauschen: %d%%,Gépzaj: %d%%
+HUD_REMAINING,%s: %d left,%s: noch %d,%s: %d maradt
+HUD_DEPLETED,depleted,erschöpft,kimerült
+HUD_DISTANCE,Distance: %d m,Entfernung: %d m,Távolság: %d m
+HUD_MANUAL_GATHER,Gathering by hand is slow but silent. A mining head is faster and noisy.,"Sammeln von Hand ist langsam, aber still. Ein Förderkopf ist schneller und rauscht.","A kézi gyűjtés lassú, de csendes. A bányafej gyorsabb és zajos."
+HUD_MINE_STATUS,Mining head: %s,Förderkopf: %s,Bányafej: %s
+HUD_STATUS,Status: %s,Status: %s,Állapot: %s
+HUD_BUILDING_LEFT,"Under construction, %d s left","Im Bau, noch %d s","Épül, még %d mp"
+HUD_DRONE_COUNT,Drones: %d,Drohnen: %d,Drónok: %d
+HUD_TURN_OFF,Switch off,Ausschalten,Kikapcsolás
+HUD_TURN_ON,Switch on,Einschalten,Bekapcsolás
+HUD_DEMOLISH,Demolish (half the cost back),Abreißen (halbe Kosten zurück),Bontás (az ár fele visszajár)
+HUD_ACT_1,Act I · The Red Plain,Akt I · Die Rote Ebene,I. felvonás · Vörös lapály
+HUD_ACT_2,Act II · The Red Plain,Akt II · Die Rote Ebene,II. felvonás · Vörös lapály
+HUD_TRANSMISSION,Received transmission,Empfangene Sendung,Vett adás
+HUD_STOP_MACHINES,Shut down noisy machines,Laute Maschinen abschalten,Zajos gépek leállítása
+HUD_START_MACHINES,Restart machines,Maschinen wieder starten,Gépek újraindítása
+HUD_WINDOW_QUESTS,Quests,Aufträge,Küldetések
+HUD_WINDOW_INVENTORY,Inventory,Inventar,Készlet
+HUD_WINDOW_SKILLS,Skills,Fähigkeiten,Képességek
+HUD_WINDOW_CITY,City,Stadt,Város
+HUD_WINDOW_TIPS,Tips,Tipps,Tippek
+HUD_PER_MINUTE,+%d / min,+%d / Min.,+%d / perc
+HUD_CONTINUE,Continue,Weiter,Folytatás
+HUD_SKIP,Skip,Überspringen,Átugrás
+HUD_TOAST_QUEST,Quest complete: %s (+%d XP),Auftrag erfüllt: %s (+%d EP),Küldetés teljesítve: %s (+%d TP)
+HUD_TOAST_LEVEL,The city reached level %d. You gained a skill point.,Die Stadt hat Stufe %d erreicht. Du erhältst einen Fähigkeitspunkt.,A város elérte a(z) %d. szintet. Kaptál egy képességpontot.
+HUD_TOAST_BUILT,Completed: %s,Fertiggestellt: %s,Elkészült: %s
+QUEST_MAIN,Main quests,Hauptaufträge,Fő küldetések
+QUEST_SIDE,Side quests,Nebenaufträge,Mellékküldetések
+QUEST_COMPLETED,Completed,Erledigt,Teljesítve
+QUEST_TRACK,Track,Verfolgen,Követés
+QUEST_TRACKED,Tracked,Verfolgt,Követve
+QUEST_REWARD,+%d XP,+%d EP,+%d TP
+QUEST_GATHER_TITLE,Send drones to a metal and a crystal deposit,Schicke Drohnen zu einem Metall- und einem Kristallvorkommen,Küldj drónokat egy fém- és egy kristálylelőhelyre
+QUEST_GATHER_HINT,"Click a deposit outside the city, then assign drones.",Klicke auf ein Vorkommen außerhalb der Stadt und teile Drohnen zu.,"Kattints egy lelőhelyre a városon kívül, és oszd be a drónokat."
+QUEST_GROW_TITLE,Build a solar field and a drone hall,Baue ein Solarfeld und eine Drohnenhalle,Építs napelemmezőt és dróncsarnokot
+QUEST_GROW_HINT,Pick buildings from the bar at the bottom.,Wähle Gebäude in der unteren Leiste.,Az épületeket az alsó sávból választhatod ki.
+QUEST_FIRST_RELAY_TITLE,Bring a relay tower online,Nimm einen Relaisturm in Betrieb,Állíts üzembe egy relétornyot
+QUEST_FIRST_RELAY_HINT,A relay clears the signal and reaches distant deposits.,Ein Relais klärt das Signal und erreicht entfernte Vorkommen.,"A relé tisztítja a jelet, és távolabbi lelőhelyeket is lefed."
+QUEST_FIRST_MINE_TITLE,Build a mining head on a deposit,Baue einen Förderkopf auf ein Vorkommen,Építs bányafejet egy lelőhelyre
+QUEST_FIRST_MINE_HINT,It is fast but noisy. Watch the signal quality.,"Er ist schnell, aber laut. Achte auf die Signalqualität.","Gyors, de zajos. Figyeld a jelminőséget."
+QUEST_CIRCUITS_TITLE,Fabricate 10 circuits,Fertige 10 Schaltkreise,Gyárts 10 áramkört
+QUEST_CIRCUITS_HINT,A fabricator needs two free drones.,Eine Fertigung braucht zwei freie Drohnen.,A gyártósorhoz két szabad drón kell.
+QUEST_TRIANGULATE_TITLE,Triangulate the transmission with three relays,Peile die Sendung mit drei Relais an,Háromszögeld az adást három relével
+QUEST_TRIANGULATE_HINT,Further relays also need circuits. Build near the edge of coverage.,Weitere Relais brauchen auch Schaltkreise. Baue am Rand der Abdeckung.,A további relék áramkört is kérnek. Építs a lefedettség szélére.
+QUEST_LISTEN_TITLE,Listen to the whole transmission at 85% signal or better,Höre die ganze Sendung bei mindestens 85% Signal,Hallgasd végig az adást legalább 85%-os jellel
+QUEST_LISTEN_HINT,"Shut down noisy machines, or build filters and more relays.",Schalte laute Maschinen ab oder baue Filter und weitere Relais.,"Állítsd le a zajos gépeket, vagy építs jelszűrőt és több relét."
+QUEST_STORAGE_TITLE,Build two depots,Baue zwei Lager,Építs két raktárt
+QUEST_STORAGE_HINT,"Drones unload at the nearest one, so placement matters.","Drohnen laden am nächsten Lager ab, der Standort zählt also.","A drónok a legközelebbinél rakodnak le, ezért számít, hová teszed."
+QUEST_SWARM_TITLE,Have 10 drones,Besitze 10 Drohnen,Legyen 10 drónod
+QUEST_SWARM_HINT,Every drone hall adds three.,Jede Drohnenhalle bringt drei.,Minden dróncsarnok hármat ad.
+QUEST_DEEP_VEINS_TITLE,Run three mining heads at once,Betreibe drei Förderköpfe gleichzeitig,Működtess egyszerre három bányafejet
+QUEST_DEEP_VEINS_HINT,"Distant deposits hold far more, but need relay coverage.","Entfernte Vorkommen sind viel größer, brauchen aber Relaisabdeckung.","A távoli lelőhelyek sokkal nagyobbak, de relélefedettség kell hozzájuk."
+QUEST_QUIET_TITLE,Build a signal filter,Baue einen Signalfilter,Építs jelszűrőt
+QUEST_QUIET_HINT,One filter hides the noise of more than one machine.,Ein Filter verdeckt das Rauschen von mehr als einer Maschine.,Egy szűrő több mint egy gép zaját eltünteti.
+CITY_XP,%d / %d XP,%d / %d EP,%d / %d TP
+CITY_MAX_LEVEL,Highest level reached,Höchste Stufe erreicht,Elérted a legmagasabb szintet
+CITY_BONUS,Each level gives +%d storage and one skill point.,Jede Stufe bringt +%d Lagerplatz und einen Fähigkeitspunkt.,Minden szint +%d tárhelyet és egy képességpontot ad.
+CITY_SOURCES,Where experience comes from,Woher die Erfahrung kommt,Honnan jön a tapasztalat
+CITY_SOURCE_BUILDING,Buildings,Gebäude,Építmények
+CITY_SOURCE_ACT_QUEST,Main quests,Hauptaufträge,Fő küldetések
+CITY_SOURCE_SIDE_QUEST,Side quests,Nebenaufträge,Mellékküldetések
+CITY_SOURCE_WORLD_EVENT,World events,Weltereignisse,Világesemények
+CITY_SOURCE_EXPEDITION,Expeditions,Expeditionen,Expedíciók
+CITY_LATER,later,später,később
+SKILL_POINTS,Skill points: %d,Fähigkeitspunkte: %d,Képességpontok: %d
+SKILL_AWAKENING_NAME,The Awakening,Das Erwachen,Az ébredés
+SKILL_AWAKENING_DESC,You feel the network before you touch it. Drones fly 10% faster.,"Du spürst das Netz, bevor du es berührst. Drohnen fliegen 10% schneller.","Megérzed a hálózatot, mielőtt hozzáérnél. A drónok 10%-kal gyorsabban repülnek."
+SKILL_UNLOCK,Unlock (1 point),Freischalten (1 Punkt),Feloldás (1 pont)
+SKILL_UNLOCKED,Unlocked,Freigeschaltet,Feloldva
+SKILL_NEED_POINT,Raise the city level to earn a point,Erhöhe die Stadtstufe für einen Punkt,Pontot a város szintjének növelésével kapsz
+TIP_1,Speeding up time does not affect construction time. Pausing stops construction.,Schnellere Zeit verkürzt die Bauzeit nicht. In der Pause steht der Bau still.,Az idő felgyorsítása nem befolyásolja az épületek építési idejét. Szünetben az építkezés is áll.
+TIP_2,A clear signal makes your drones faster.,Ein klares Signal macht deine Drohnen schneller.,Tiszta jelnél gyorsabbak a drónjaid.
+TIP_3,Drones unload at the nearest depot. Build one on the side where you mine.,"Drohnen laden am nächsten Lager ab. Baue eines auf der Seite, auf der du förderst.","A drónok a legközelebbi raktárban rakodnak le. Építs egyet arra, amerre bányászol."
+TIP_4,A relay only works while it is linked to the Core through other coverage.,"Ein Relais arbeitet nur, solange es über andere Abdeckung mit dem Kern verbunden ist.","Egy relé csak addig működik, amíg más lefedettségen át kapcsolódik a Maghoz."
+TIP_5,You can switch machines off at any time. Silence costs only production.,Du kannst Maschinen jederzeit abschalten. Stille kostet nur Produktion.,A gépeket bármikor kikapcsolhatod. A csend csak termelésbe kerül.
+TIP_6,"A depleted deposit still gives a little, so you can never get stuck.","Ein erschöpftes Vorkommen gibt noch ein wenig her, du steckst also nie fest.","A kimerült lelőhely is ad még egy keveset, így nem akadhatsz el."
+TIP_7,Demolishing returns half of the base cost.,Beim Abriss bekommst du die Hälfte der Grundkosten zurück.,Bontáskor az alapár fele visszajár.
+TIP_8,Hold Shift to place several buildings of the same kind.,"Halte Umschalt, um mehrere gleiche Gebäude zu setzen.",Shifttel több egyforma épületet is lerakhatsz egymás után.
+DLG_SPEAKER_SYSTEM,SYSTEM,SYSTEM,RENDSZER
+DLG_SPEAKER_SELF,YOU,DU,TE
+DLG_SPEAKER_SIGNAL,UNKNOWN SIGNAL,UNBEKANNTES SIGNAL,ISMERETLEN JEL
+DLG_FOUR_NONE,No transmission. A relay tower is required.,Keine Sendung. Ein Relaisturm ist nötig.,Nincs vehető adás. Relétorony szükséges.
+DLG_FOUR_WORD,“…Twelve…”,„…Zwölf…“,„…Tizenkettő…”
+DLG_FOUR_0,“…s …ou… …oor… …ck…”,„…er …ie… …ür… …schl…“,„…tt …gy… …jtó… …va…”
+DLG_FOUR_1,“This is Fou… The door is lock… Twel…”,„Hier ist Vie… Die Tür ist verschl… Zwö…“,„Itt Négy… Az ajtó zár… Tizenk…”
+DLG_FOUR_2,“This is Four. The door is locked. Twelve is still…”,„Hier ist Vier. Die Tür ist verschlossen. Zwölf ist noch…“,„Itt Négyes. Az ajtó zárva. Tizenkettő még…”
+DLG_FOUR_3,“This is Four. The door is locked. Twelve is still inside.”,„Hier ist Vier. Die Tür ist verschlossen. Zwölf ist noch drin.“,„Itt Négyes. Az ajtó zárva. Tizenkettő még odabent van.”
+DLG_START_GATHER_1,Node stable. Biological systems: no data. Compensating.,Knoten stabil. Biologische Systeme: keine Daten. Wird kompensiert.,Csomópont stabil. Biológiai rendszerek: nincs adat. Kompenzálás.
+DLG_START_GATHER_2,Red sky. Smoke behind the plateau. That has to be my capsule.,Roter Himmel. Rauch hinter dem Plateau. Das muss meine Kapsel sein.,Vörös ég. Füst a fennsík mögött. Az csak az én kapszulám lehet.
+DLG_START_GATHER_3,Identification failed. Probable cause: impact damage.,Identifizierung fehlgeschlagen. Wahrscheinliche Ursache: Aufprallschaden.,Azonosítás sikertelen. Valószínű ok: becsapódási sérülés.
+DLG_START_GATHER_4,The Core has four working drones. Send them to the deposits beyond the plateau.,Der Kern hat vier einsatzbereite Drohnen. Schicken Sie sie zu den Vorkommen jenseits des Plateaus.,A Magnak négy működő drónja van. Küldje őket a fennsíkon túli lelőhelyekre.
+DLG_START_GROW_1,They know the way on their own. As if they had been waiting for someone.,Sie kennen den Weg von selbst. Als hätten sie auf jemanden gewartet.,Maguktól tudják az utat. Mintha vártak volna valakire.
+DLG_START_GROW_2,Expansion is limited by energy and drones. Recommendation: a solar field and a drone hall.,Energie und Drohnen begrenzen den Ausbau. Empfehlung: ein Solarfeld und eine Drohnenhalle.,A bővítésnek az energia és a drónok száma szab határt. Javaslat: napelemmező és dróncsarnok.
+DLG_START_FIRST_RELAY_1,I have been working for hours. Why am I not hungry?,Ich arbeite seit Stunden. Warum habe ich keinen Hunger?,Órák óta dolgozom. Miért nem vagyok éhes?
+DLG_START_FIRST_RELAY_2,Nutrition level: full. Eating is not required.,Nährstoffstand: voll. Nahrungsaufnahme nicht erforderlich.,Tápanyagszint: teljes. Fogyasztás nem szükséges.
+DLG_START_FIRST_RELAY_3,Signal quality is low. Raise a relay tower within the covered area.,Die Signalqualität ist niedrig. Errichten Sie einen Relaisturm im abgedeckten Gebiet.,A jelminőség alacsony. Állítson fel relétornyot a lefedett területen.
+DLG_DONE_FIRST_RELAY_1,Everything just got sharper. I didn't know my hand was trembling until it stopped.,"Alles ist plötzlich schärfer. Ich wusste nicht, dass meine Hand zittert, bis es aufhörte.","Hirtelen minden kiélesedett. Nem is tudtam, hogy remeg a kezem, amíg abba nem hagyta."
+DLG_DONE_FIRST_RELAY_2,“…Twelve…”,„…Zwölf…“,„…Tizenkettő…”
+DLG_DONE_FIRST_RELAY_3,Broadcast of unknown origin. Recommendation: ignore.,Sendung unbekannter Herkunft. Empfehlung: ignorieren.,Ismeretlen eredetű hangadás. Javaslat: figyelmen kívül hagyni.
+DLG_DONE_FIRST_RELAY_4,That was a person.,Das war ein Mensch.,Ez egy ember volt.
+DLG_START_FIRST_MINE_1,The relay is restored. Better this way. Correction: more efficient this way.,Das Relais ist wiederhergestellt. Besser so. Korrektur: effizienter so.,A relé helyreállt. Jobb így. Javítás: hatékonyabb így.
+DLG_START_FIRST_MINE_2,A mining head loads faster. It speaks on the same network as everything else.,Ein Förderkopf lädt schneller. Er spricht im selben Netz wie alles andere.,"A bányafej gyorsabban rakodik. Ugyanazon a hálózaton beszél, mint minden más."
+DLG_START_CIRCUITS_1,"The louder the machines get, the further away that voice is.","Je lauter die Maschinen werden, desto weiter weg ist diese Stimme.","Minél hangosabbak a gépek, annál messzebb van az a hang."
+DLG_START_CIRCUITS_2,The rock comes off in layers here. There are circuits in every single one.,Das Gestein löst sich hier in Schichten. In jeder einzelnen laufen Leiterbahnen.,A kő itt rétegesen válik le. Minden egyes rétegben áramkör fut.
+DLG_START_CIRCUITS_3,Further relays require circuits. A fabricator can produce them.,Weitere Relais erfordern Schaltkreise. Eine Fertigung kann sie herstellen.,A további relékhez áramkör szükséges. Egy gyártósor elő tudja állítani.
+DLG_START_TRIANGULATE_1,One tower hears a word. Three could tell me where it comes from.,"Ein Turm hört ein Wort. Drei könnten mir sagen, woher es kommt.","Egy torony egy szót hall. Három meg tudná mondani, honnan jön."
+DLG_START_TRIANGULATE_2,Do not go to the wreck station. This is not an instruction.,Gehen Sie nicht zur Wrackstation. Das ist keine Anweisung.,Ne menjen a roncsállomásra. Ez nem utasítás.
+DLG_START_LISTEN_1,Source located: wreck station. Duration of the broadcast: 61 years.,Quelle lokalisiert: Wrackstation. Dauer der Sendung: 61 Jahre.,Forrás azonosítva: roncsállomás. Az adás időtartama: 61 év.
+DLG_START_LISTEN_2,"Sixty-one years. The same sentence, over and over.","Einundsechzig Jahre. Derselbe Satz, immer wieder.","Hatvanegy éve. Ugyanaz a mondat, újra és újra."
+DLG_START_LISTEN_3,"To hear all of it, I have to silence something I built.","Um alles zu hören, muss ich etwas zum Schweigen bringen, das ich gebaut habe.","Ha végig akarom hallani, el kell hallgattatnom valamit, amit én építettem."
+DLG_DONE_LISTEN_1,“This is Four. The door is locked. Twelve is still inside.”,„Hier ist Vier. Die Tür ist verschlossen. Zwölf ist noch drin.“,„Itt Négyes. Az ajtó zárva. Tizenkettő még odabent van.”
+DLG_DONE_LISTEN_2,Twelve. That is the number on my wrist.,Zwölf. Das ist die Zahl auf meinem Handgelenk.,Tizenkettő. Ez a szám van a csuklómon.
+DLG_DONE_LISTEN_3,Node: 442-B. Identity: incomplete. Searching for a new connection…,Knoten: 442-B. Identität: unvollständig. Suche nach neuer Verbindung…,Csomópont: 442-B. Identitás: hiányos. Új kapcsolat keresése…

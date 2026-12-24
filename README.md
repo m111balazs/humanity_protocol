@@ -15,13 +15,15 @@ A történet négy felvonásos. A jam-verzió az **I–II. felvonás**, a III–
 ## Irányítás
 | Gomb | Művelet |
 | :--- | :--- |
-| WASD / nyilak, jobb gombos húzás | térkép mozgatása |
-| Q / E, középső gombos húzás | forgatás |
+| W / S, nyilak, jobb gombos húzás | térkép mozgatása |
+| A / D, középső gombos húzás | forgatás |
 | Görgő | zoom |
 | M | váltás a város és a teljes makró térkép között |
 | 1–7, bal kattintás | épület kiválasztása és lerakása (Shift: több egymás után) |
-| Esc, jobb kattintás | építés megszakítása (az Esc a kijelölést is törli) |
-| Szóköz | szünet |
+| Esc, jobb kattintás | építés megszakítása (az Esc a kijelölést, az ablakot és a dialógust is bezárja) |
+| Szóköz | szünet, dialógus közben folytatás |
+| Ctrl+Szóköz | sebességváltás (1x, 2x) |
+| Q / E / K / C / T | küldetések, készlet, képességek, város, tippek |
 
 ## Technikai stack és célplatform
 - **Motor:** Godot 4

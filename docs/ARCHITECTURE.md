@@ -9,7 +9,10 @@
 - `scenes/main/jam_slice.tscn`: a februári vertikális szelet belépési pontja.
 - `scenes/modes/macro_map/macro_map.tscn`: a városmenedzsment nézete, a `macro_map.gd` köti össze a rétegeket.
 - `scenes/modes/tps_world/`: elhalasztva, még nem létezik.
-- `scripts/colony/`: a szimuláció (készlet, épületek, drónok, energia, lefedettség, célok). Nem hivatkozik a megjelenítésre.
+- `scripts/colony/`: a szimuláció (készlet, épületek, drónok, energia, lefedettség, városszint, képességek). Nem hivatkozik a megjelenítésre.
+- `scripts/story/`: küldetések (`quest_log.gd`) és dialógusok (`dialogue_catalog.gd`).
+- `localization/game.csv`: a játékon belüli szövegek angolul, németül és magyarul. Kódba csak fordítási kulcs kerül, a kulcsok meglétét teszt ellenőrzi.
+- Mentés: `MacroMap.get_save_data()` ad pillanatképet, betöltés a jelenetváltás előtt beállított `GameState.pending_save`-ből.
 - `scripts/view/`: 3D nézetek, kamera, egérkezelés. A `low_poly_models.gd` az ideiglenes modellek egyetlen forrása, a végleges grafika ezt váltja ki.
 - `scripts/ui/`: a kezelőfelület paneljei.
 - `tests/colony_test.tscn`: a szimuláció tesztje, exportba nem kerül. Futtatás: `godot --headless --path game res://tests/colony_test.tscn`.
