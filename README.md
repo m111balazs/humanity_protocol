@@ -24,6 +24,8 @@ A történet négy felvonásos. A jam-verzió az **I–II. felvonás**, a III–
 | Szóköz | szünet, dialógus közben folytatás |
 | Ctrl+Szóköz | sebességváltás (1x, 2x) |
 | Q / E / K / C / T | küldetések, készlet, képességek, város, tippek |
+| Esc, ha nincs mit bezárni | szünetmenü: mentés, betöltés, beállítások |
+| Szóköz vagy Esc a cinematic alatt | átugrás |
 
 ## Technikai stack és célplatform
 - **Motor:** Godot 4

@@ -19,8 +19,11 @@ Ezt a fájlt folyamatosan frissíteni kell, hogy az itch.io-s leírásban a kül
 | Betűkészlet | `game/ui/fonts/` | Chakra Petch (Cadson Demak), a `@fontsource/chakra-petch` csomagból | SIL Open Font License 1.1 (`OFL.txt`), nem AI | A kezelőfelület betűkészlete |
 | Szöveg / Fordítás | `game/localization/game.csv` | Claude Code (AI-generált) | Saját projekt | Játékszövegek és dialógusok angolul, németül, magyarul |
 | 3D modell | `assets_raw/models/` | Sculta | Ellenőrizendő | Relé, kapszula, kristály, hologram |
-| Hang / Zene | `game/audio/` | [Kitöltendő] | [CC / AI / Saját] | Ambient, zajréteg, SFX |
-| Shader | `game/shaders/` | Claude Code (AI-generált) | Saját projekt | Hologram, glitch, makró rács |
+| Hang / Zene | `game/audio/music/`, `game/audio/sfx/`, `tools/scripts/make_audio.py` | Claude Code (AI-generált, kódból szintetizált, minta nélkül) | Saját projekt | Menüzene, a cinematic hangsávja, szél, menühangok |
+| Logó / Ikon | `game/icon.svg`, `game/icon.ico`, `game/scripts/menu/logo_mark.gd`, `tools/scripts/make_logo.py` | Claude Code (AI-generált) | Saját projekt | Alkalmazásikon, indítóképernyő, töltésjelző |
+| Kód / Jelenet | `game/scripts/menu/`, `game/scripts/intro/`, `game/scripts/view/plains_stage.gd`, `game/scenes/menu/`, `game/scenes/intro/` | Claude Code (AI-generált) | Saját projekt | Főmenü, beállítások, mentés, nyitó cinematic |
+| Szöveg / Fordítás | `game/localization/menu.csv` | Claude Code (AI-generált) | Saját projekt | Menü- és cinematic-szövegek angolul, németül, magyarul |
+| Shader | `game/shaders/` | Claude Code (AI-generált) | Saját projekt | Hologram, glitch, makró rács, égbolt, felhők, előhálózat, szemcsék |
 | Projektfájl / Jelenet | `game/project.godot`, `game/export_presets.cfg`, `game/scenes/main/` | Claude Code (AI-generált) | Saját projekt | Godot-projekt, Windows-exportbeállítás, belépő jelenet |
-| Hangbusz | `game/audio/buses/default_bus_layout.tres` | Claude Code (AI-generált) | Saját projekt | Üres hangbusz-kiosztás |
+| Hangbusz | `game/audio/buses/default_bus_layout.tres` | Claude Code (AI-generált) | Saját projekt | Music és SFX busz |
 | Lore / Szöveg | `vault/01_Lore/` | Claude Code (AI-generált), a készítő AI-jal generált vázlata alapján | Saját projekt | Történet, karakterek, régiók, naplószövegek |
