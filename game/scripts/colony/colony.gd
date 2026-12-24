@@ -10,6 +10,7 @@ signal drone_added(drone: Drone)
 signal drone_removed(drone: Drone)
 ## Energia, lefedettség, drónbeosztás vagy működési állapot változott.
 signal network_changed
+signal building_finished(building: Building)
 
 const START_STOCK: Dictionary[int, int] = {
 	ResourceKind.Id.METAL: 80,
@@ -49,6 +50,8 @@ var drones_total: int = 0
 var drones_staffed: int = 0
 var storage_capacity: int = 0
 var circuits_made: int = 0
+var city := CityProgress.new()
+var skills := SkillTree.new()
 
 var _stock: Dictionary[int, int] = {}
 var _cells: Dictionary[Vector2i, Building] = {}
@@ -60,18 +63,21 @@ var _income_timer: float = 0.0
 func setup(region_map: RegionMap) -> void:
 	map = region_map
 	_stock = START_STOCK.duplicate()
+	city.level_changed.connect(_on_city_level_changed)
 	core = _create_building(BuildingCatalog.get_type(BuildingType.Id.CORE), Vector2i.ZERO)
 	core.progress = 1.0
 	_recalculate()
 
 
 func _process(delta: float) -> void:
-	if map != null:
-		tick(delta)
+	if map == null or Engine.time_scale <= 0.0:
+		return
+	tick(delta, delta / Engine.time_scale)
 
 
-func tick(delta: float) -> void:
-	_tick_construction(delta)
+## A real_delta a gyorsítás nélküli idő: az építkezés ehhez igazodik.
+func tick(delta: float, real_delta: float = delta) -> void:
+	_tick_construction(real_delta)
 	_tick_drones(delta)
 	_tick_fabricators(delta)
 	_tick_income(delta)
@@ -131,7 +137,7 @@ func get_deposit_near(point: Vector2) -> Deposit:
 	return null
 
 
-## Az építés akadálya szövegként, vagy üres szöveg, ha építhető.
+## Az építés akadályának fordítási kulcsa, vagy üres szöveg, ha építhető.
 func get_placement_error(type: BuildingType, point: Vector2) -> String:
 	var cell: Vector2i = map.world_to_cell(point)
 	var center: Vector2 = map.cell_to_world(cell)
@@ -139,25 +145,25 @@ func get_placement_error(type: BuildingType, point: Vector2) -> String:
 		BuildingType.Placement.DEPOSIT:
 			var deposit: Deposit = get_deposit_near(point)
 			if deposit == null:
-				return "Csak lelőhelyre építhető"
+				return "HUD_ERROR_DEPOSIT_ONLY"
 			if deposit.mine != null:
-				return "Itt már van bányafej"
+				return "HUD_ERROR_HAS_MINE"
 			if not is_covered(deposit.position):
-				return "Nincs relélefedettség"
+				return "HUD_ERROR_NO_COVERAGE"
 		BuildingType.Placement.CITY:
 			if center.length() > RegionMap.CITY_RADIUS:
-				return "Csak a városban építhető"
+				return "HUD_ERROR_CITY_ONLY"
 			if _cells.has(cell):
-				return "Foglalt hely"
+				return "HUD_ERROR_OCCUPIED"
 		BuildingType.Placement.FIELD:
 			if not map.is_inside(center) or not is_covered(center):
-				return "Nincs relélefedettség"
+				return "HUD_ERROR_NO_COVERAGE"
 			if _cells.has(cell) or _is_near_deposit(center):
-				return "Foglalt hely"
+				return "HUD_ERROR_OCCUPIED"
 			if map.slope_at_cell(cell) > RegionMap.MAX_BUILD_SLOPE:
-				return "Túl meredek"
+				return "HUD_ERROR_STEEP"
 	if not can_afford(type):
-		return "Nincs elég nyersanyag"
+		return "HUD_ERROR_RESOURCES"
 	return ""
 
 
@@ -268,6 +274,19 @@ func _create_building(type: BuildingType, cell: Vector2i, deposit: Deposit = nul
 	return building
 
 
+func _count_finished(id: BuildingType.Id) -> int:
+	var count: int = 0
+	for building: Building in buildings:
+		if building.type.id == id and building.is_finished():
+			count += 1
+	return count
+
+
+func _on_city_level_changed(level: int) -> void:
+	skills.set_earned_points(level - 1)
+	_recalculate()
+
+
 func _is_near_deposit(point: Vector2) -> bool:
 	return map.deposits.any(func(deposit: Deposit) -> bool:
 		return deposit.position.distance_to(point) <= Deposit.RADIUS + RegionMap.CELL_SIZE * 0.5)
@@ -284,13 +303,14 @@ func _recalculate() -> void:
 	for building: Building in buildings:
 		building.active = false
 		if not building.is_finished():
-			building.status = "Épül"
+			building.status = "HUD_STATUS_BUILDING"
 		elif not building.enabled:
-			building.status = "Kikapcsolva"
+			building.status = "HUD_STATUS_OFF"
 		elif building.type.power_use == 0:
 			_activate(building)
 		else:
-			building.status = "Nincs elég energia"
+			building.status = "HUD_STATUS_NO_POWER"
+	storage_capacity += city.get_storage_bonus()
 	_activate_relays()
 	for id: BuildingType.Id in ACTIVATION_ORDER:
 		if id == BuildingType.Id.MINE:
@@ -305,7 +325,7 @@ func _recalculate() -> void:
 
 func _activate(building: Building) -> void:
 	building.active = true
-	building.status = "Működik"
+	building.status = "HUD_STATUS_ACTIVE"
 	power_supply += building.type.power_output
 	power_used += building.type.power_use
 	drones_total += building.type.drones_provided
@@ -315,9 +335,9 @@ func _activate(building: Building) -> void:
 
 func _try_activate(building: Building) -> void:
 	if building.deposit != null and not is_covered(building.position):
-		building.status = "Nincs relélefedettség"
+		building.status = "HUD_ERROR_NO_COVERAGE"
 	elif building.type.drones_required > maxi(get_free_drones(), 0):
-		building.status = "Nincs szabad drón"
+		building.status = "HUD_STATUS_NO_DRONE"
 	elif power_used + building.type.power_use <= power_supply:
 		_activate(building)
 
@@ -334,7 +354,7 @@ func _activate_relays() -> void:
 				continue
 			_try_activate(building)
 			if not is_covered(building.position):
-				building.status = "Nincs kapcsolat a Maggal"
+				building.status = "HUD_STATUS_DISCONNECTED"
 				continue
 			changed = changed or building.active
 
@@ -397,18 +417,23 @@ func _recall(drone: Drone) -> void:
 #region Léptetés
 
 func _tick_construction(delta: float) -> void:
-	var finished_any: bool = false
+	var finished: Array[Building] = []
 	for building: Building in buildings:
 		if building.is_finished():
 			continue
 		building.progress = minf(building.progress + delta / building.type.build_time, 1.0)
-		finished_any = finished_any or building.is_finished()
-	if finished_any:
-		_recalculate()
+		if building.is_finished():
+			finished.append(building)
+	if finished.is_empty():
+		return
+	_recalculate()
+	for building: Building in finished:
+		city.add_building_xp(building.type, _count_finished(building.type.id))
+		building_finished.emit(building)
 
 
 func _tick_drones(delta: float) -> void:
-	var step: float = DRONE_SPEED * lerpf(DRONE_NOISE_SPEED, 1.0, SNRManager.snr) * delta
+	var step: float = DRONE_SPEED * lerpf(DRONE_NOISE_SPEED, 1.0, SNRManager.snr) * skills.get_drone_speed_factor() * delta
 	for drone: Drone in drones:
 		match drone.state:
 			Drone.State.OUTBOUND:
@@ -446,12 +471,12 @@ func _tick_fabricators(delta: float) -> void:
 		if building.type.id != BuildingType.Id.FABRICATOR or not building.active:
 			continue
 		if _stock[ResourceKind.Id.CIRCUIT] >= storage_capacity:
-			building.status = "Megtelt a raktár"
+			building.status = "HUD_STATUS_FULL"
 			continue
 		if _stock[ResourceKind.Id.METAL] < FABRICATE_INPUT or _stock[ResourceKind.Id.CRYSTAL] < FABRICATE_INPUT:
-			building.status = "Nyersanyagra vár"
+			building.status = "HUD_STATUS_WAITING"
 			continue
-		building.status = "Működik"
+		building.status = "HUD_STATUS_ACTIVE"
 		building.production_timer += delta
 		if building.production_timer >= FABRICATE_TIME:
 			building.production_timer -= FABRICATE_TIME
