@@ -4,7 +4,8 @@ extends Node3D
 
 signal selection_changed(building: Building, deposit: Deposit)
 signal build_mode_changed(type: BuildingType)
-signal hint_changed(text: String)
+## Fordítási kulcsot ad, vagy üres szöveget.
+signal hint_changed(key: String)
 
 const VALID_TINT: Color = Color(0.35, 0.95, 1.0)
 const INVALID_TINT: Color = Color(1.0, 0.3, 0.2)
@@ -22,6 +23,7 @@ var _ghost: MeshInstance3D
 var _ghost_material: ShaderMaterial
 var _press_position := Vector2.ZERO
 var _hint: String = ""
+var _has_selection: bool = false
 
 
 ## A views a kattintható nézetek listáját adja (BuildingView és DepositView).
@@ -40,7 +42,7 @@ func setup(colony: Colony, camera: Camera3D, views: Callable) -> void:
 func start_build(id: BuildingType.Id) -> void:
 	build_type = BuildingCatalog.get_type(id)
 	_ghost.mesh = LowPolyModels.building(id)
-	selection_changed.emit(null, null)
+	_select(null, null)
 	build_mode_changed.emit(build_type)
 
 
@@ -60,10 +62,14 @@ func _process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"cancel"):
+		# Ha nincs mit megszakítani, az Esc a szünetmenüé marad.
 		if build_type != null:
 			cancel_build()
+		elif _has_selection:
+			_select(null, null)
 		else:
-			selection_changed.emit(null, null)
+			return
+		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton:
 		_handle_mouse_button(event as InputEventMouseButton)
 
@@ -98,7 +104,7 @@ func _update_ghost() -> void:
 		center = deposit.position
 	_ghost.position = Vector3(center.x, _colony.map.height_at(center) + 0.05, center.y)
 	_ghost_material.set_shader_parameter(&"tint", VALID_TINT if error == "" else INVALID_TINT)
-	_set_hint(error if error != "" else "Bal kattintás: építés. Shift: több egymás után")
+	_set_hint(error if error != "" else "HUD_BUILD_HINT")
 
 
 func _try_place(keep_building: bool) -> void:
@@ -130,6 +136,11 @@ func _select_at(screen_position: Vector2) -> void:
 			nearest = distance
 	if building != null:
 		deposit = building.deposit
+	_select(building, deposit)
+
+
+func _select(building: Building, deposit: Deposit) -> void:
+	_has_selection = building != null or deposit != null
 	selection_changed.emit(building, deposit)
 
 

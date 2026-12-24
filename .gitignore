@@ -1,5 +1,5 @@
 game/.godot/
-game/*.translation
+game/**/*.translation
 builds/
 vault/.obsidian/workspace.json
 vault/.obsidian/workspace-mobile.json

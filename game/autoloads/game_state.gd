@@ -9,6 +9,9 @@ const LAST_ACT: int = 2
 const REGION_COUNT: int = 12
 const NO_REGION: int = 0
 
+## A következő városjelenet ezt tölti be, majd kiüríti. Üresen új játék indul.
+var pending_save: Dictionary = {}
+
 var active_act: int = FIRST_ACT:
 	set(value):
 		var clamped: int = clampi(value, FIRST_ACT, LAST_ACT)
