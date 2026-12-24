@@ -1,6 +1,6 @@
 ---
 tags: [lore, vilag]
-status: javaslat
+status: elfogadott
 ---
 
 # Világ és előzmények

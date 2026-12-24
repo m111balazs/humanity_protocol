@@ -2,7 +2,7 @@
 tags: [lore, act]
 act: 4
 jam_scope: false
-status: javaslat
+status: elfogadott
 ---
 
 # IV. felvonás: A leszálló flotta

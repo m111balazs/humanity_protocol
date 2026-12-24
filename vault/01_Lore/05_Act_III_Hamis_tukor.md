@@ -2,7 +2,7 @@
 tags: [lore, act]
 act: 3
 jam_scope: false
-status: javaslat
+status: elfogadott
 ---
 
 # III. felvonás: A hamis tükör

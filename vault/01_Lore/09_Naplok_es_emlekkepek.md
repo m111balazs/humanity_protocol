@@ -1,6 +1,6 @@
 ---
 tags: [lore, szovegek]
-status: javaslat
+status: elfogadott
 ---
 
 # Naplók, adások és emlékképek

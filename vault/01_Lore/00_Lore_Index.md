@@ -1,6 +1,6 @@
 ---
 tags: [lore, index]
-status: javaslat
+status: elfogadott
 aliases: [Lore, Lore index]
 ---
 
@@ -30,7 +30,7 @@ A Föld elhagyása közben tizenkét ember tudata átkerül a Kepler-442b gépi 
 | Act IV | Nekem kell eldönteni, ki számít embernek. | A protokoll harmadik kérdésére csak más felelhet helyettem. |
 
 ## Ami új az eredeti vázlathoz képest
-Ezek javaslatok. Bármelyik kivehető anélkül, hogy a négy felvonás váza sérülne.
+Egyelőre ezek is a történet részei (2026-12-24). Bármelyik kivehető anélkül, hogy a négy felvonás váza sérülne.
 
 - **Az 1196 év:** az átvitel fénysebességgel ment, így a Föld, amelyre a hős emlékszik, régen a múlté.
 - **A protokoll három kérdése:** a játék címe konkrét szabály lesz, ez dönt a törlésről és a befejezésekről.
@@ -39,13 +39,13 @@ Ezek javaslatok. Bármelyik kivehető anélkül, hogy a négy felvonás váza s�
 - **A 11-es és a 12-es:** a hős emlékeinek egy része nem a sajátja.
 - **A füstölgő roncs:** a flotta előreküldött szondája, vagyis a IV. felvonás első jele.
 
-## Eltérések a jam-spechez képest
-- A `docs/GAME_SPEC.md` 1–2 felvonásos szeletet ír, ez a lore mind a négyet lefedi. **A jam-buildbe az I–II. felvonás való, a III–IV. háttéranyag.**
-- A spec szerint az első tesztalany már a II. felvonásban felbukkan, az eredeti vázlatban csak a harmadikban. Itt a II. felvonásban **rádión hallod és messziről látod**, a III. felvonásban találkoztok.
-- A specben nincs végkifejlet. A jam-build javasolt zárójelenete a [[04_Act_II_Visszhangok#Zárójelenet (javasolt jam-befejezés)|II. felvonás végén]] van.
-- Két játszható régióhoz a 12-es (kezdőterület) és a 4-es (roncsállomás) illik a legjobban.
+## Jam-scope
+- **A jam-build az I–II. felvonás.** A III–IV. felvonás nyújtott cél: akkor kerül sorra, ha az első kettő kész és játszható. A részletek a `docs/GAME_SPEC.md` fájlban vannak.
+- Az első tesztalanyt a II. felvonásban **rádión hallod és messziről látod**, a III. felvonásban találkoztok.
+- A jam-build a [[04_Act_II_Visszhangok#Zárójelenet (jam-befejezés)|II. felvonás zárójelenetével]] ér véget.
+- A két játszható régió a 12-es (Vörös lapály, kezdőterület) és a 4-es (Roncsállomás).
 
 ## Nyitott döntések
-- [ ] Maradjon-e a 11-es/12-es csavar?
+- [x] A 11-es/12-es csavar egyelőre marad.
+- [x] A jam-build a II. felvonás végén zárul.
 - [ ] Legyen-e a hősnek saját neve, vagy maradjon végig Tizenkettő?
-- [ ] Jó-e a II. felvonás vége jam-befejezésnek?
